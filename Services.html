@@ -1,0 +1,1070 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Our Services | TRAMAN Construction Pvt. Ltd.</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Roboto:wght@300;400;500;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Font Awesome for Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+
+    <style>
+      /* --- CSS VARIABLES & RESET --- */
+      :root {
+        --primary-green: #1b4d3e; /* Deep Green - Trust & Stability */
+        --secondary-green: #143d31;
+        --accent-gold: #d4af37; /* Gold/Yellow - Premium & Construction Safety */
+        --accent-yellow: #f5a623;
+        --text-dark: #222222;
+        --text-light: #555555;
+        --white: #ffffff;
+        --light-bg: #f4f4f4;
+        --medium-bg: #e8f5f0;
+        --transition: all 0.3s ease;
+        --shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        --shadow-hover: 0 10px 25px rgba(0, 0, 0, 0.15);
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: "Roboto", sans-serif;
+        color: var(--text-dark);
+        line-height: 1.6;
+        overflow-x: hidden;
+      }
+
+      h1,
+      h2,
+      h3,
+      h4,
+      h5,
+      h6 {
+        font-family: "Montserrat", sans-serif;
+        font-weight: 700;
+        margin-bottom: 1rem;
+        color: var(--primary-green);
+      }
+
+      a {
+        text-decoration: none;
+        color: inherit;
+        transition: var(--transition);
+      }
+
+      ul {
+        list-style: none;
+      }
+
+      img {
+        max-width: 100%;
+        display: block;
+      }
+
+      /* --- UTILITIES --- */
+      .container {
+        width: 90%;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 15px;
+      }
+
+      .section-padding {
+        padding: 80px 0;
+      }
+
+      .text-center {
+        text-align: center;
+      }
+
+      .section-title {
+        margin-bottom: 50px;
+        position: relative;
+        display: inline-block;
+      }
+
+      .section-title::after {
+        content: "";
+        display: block;
+        width: 60px;
+        height: 4px;
+        background-color: var(--accent-gold);
+        margin: 10px auto 0;
+      }
+
+      .btn {
+        display: inline-block;
+        padding: 12px 30px;
+        font-family: "Montserrat", sans-serif;
+        font-weight: 600;
+        text-transform: uppercase;
+        border-radius: 4px;
+        cursor: pointer;
+        border: none;
+        transition: var(--transition);
+      }
+
+      .btn-primary {
+        background-color: var(--accent-gold);
+        color: var(--white);
+      }
+
+      .btn-primary:hover {
+        background-color: #b5922b;
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-hover);
+      }
+
+      /* --- HEADER & NAVIGATION --- */
+      header {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        background-color: var(--white);
+        z-index: 1000;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      }
+
+      .top-bar {
+        background-color: var(--primary-green);
+        color: var(--white);
+        padding: 8px 0;
+        font-size: 0.85rem;
+      }
+
+      .top-bar .container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .top-contact span {
+        margin-right: 20px;
+      }
+
+      .navbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 15px 0;
+      }
+
+      .logo {
+        font-size: 1.8rem;
+        font-weight: 800;
+        color: var(--primary-green);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .logo span {
+        color: var(--accent-gold);
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 30px;
+      }
+
+      .nav-links a {
+        font-weight: 600;
+        color: var(--text-dark);
+        position: relative;
+      }
+
+      .nav-links a::after {
+        content: "";
+        position: absolute;
+        width: 0;
+        height: 2px;
+        bottom: -5px;
+        left: 0;
+        background-color: var(--accent-gold);
+        transition: var(--transition);
+      }
+
+      .nav-links a:hover::after,
+      .nav-links a.active::after {
+        width: 100%;
+      }
+
+      .mobile-menu-btn {
+        display: none;
+        font-size: 1.5rem;
+        cursor: pointer;
+        color: var(--primary-green);
+      }
+
+      /* --- SERVICES HERO --- */
+      .services-hero {
+        height: 60vh;
+        background: linear-gradient(
+            rgba(27, 77, 62, 0.85),
+            rgba(27, 77, 62, 0.9)
+          ),
+          url("https://picsum.photos/seed/serviceshero/1920/1080") no-repeat
+            center center/cover;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        color: var(--white);
+        margin-top: 120px;
+        margin-bottom: 50px;
+      }
+
+      .services-hero-content h1 {
+        font-size: 3.5rem;
+        margin-bottom: 20px;
+        color: var(--white);
+        text-transform: uppercase;
+        letter-spacing: 2px;
+      }
+
+      .services-hero-content p {
+        font-size: 1.2rem;
+        max-width: 800px;
+        margin: 0 auto 30px;
+      }
+
+      /* --- SERVICES OVERVIEW --- */
+      .services-overview {
+        padding: 80px 0;
+        background-color: var(--light-bg);
+      }
+
+      .overview-text {
+        max-width: 800px;
+        margin: 0 auto 60px;
+        text-align: center;
+      }
+
+      .overview-text p {
+        font-size: 1.1rem;
+        line-height: 1.8;
+      }
+
+      /* --- MAIN SERVICES SECTION --- */
+      .main-services {
+        padding: 80px 0;
+      }
+
+      .service-category-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 40px;
+        margin-top: 40px;
+      }
+
+      .service-category {
+        background: var(--white);
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: var(--shadow);
+        transition: var(--transition);
+        border-top: 4px solid var(--accent-gold);
+      }
+
+      .service-category:hover {
+        transform: translateY(-10px);
+        box-shadow: var(--shadow-hover);
+      }
+
+      .service-header {
+        padding: 30px 30px 20px;
+        background-color: var(--primary-green);
+        color: var(--white);
+        text-align: center;
+      }
+
+      .service-header i {
+        font-size: 3rem;
+        margin-bottom: 20px;
+        color: var(--accent-gold);
+      }
+
+      .service-header h3 {
+        color: var(--white);
+        margin-bottom: 10px;
+      }
+
+      .service-content {
+        padding: 30px;
+      }
+
+      .service-list {
+        margin-bottom: 25px;
+      }
+
+      .service-list li {
+        margin-bottom: 10px;
+        padding-left: 25px;
+        position: relative;
+      }
+
+      .service-list li:before {
+        content: "✓";
+        position: absolute;
+        left: 0;
+        color: var(--accent-gold);
+        font-weight: bold;
+      }
+
+      /* --- CONSTRUCTION PROCESS --- */
+      .process-section {
+        padding: 80px 0;
+        background-color: var(--medium-bg);
+      }
+
+      .process-steps {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 30px;
+        margin-top: 40px;
+      }
+
+      .process-step {
+        text-align: center;
+        position: relative;
+        padding: 30px 20px;
+        background: var(--white);
+        border-radius: 8px;
+        box-shadow: var(--shadow);
+      }
+
+      .step-number {
+        width: 50px;
+        height: 50px;
+        background-color: var(--accent-gold);
+        color: var(--white);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+        font-weight: bold;
+        margin: 0 auto 20px;
+      }
+
+      /* --- SPECIALIZED SERVICES --- */
+      .specialized-services {
+        padding: 80px 0;
+      }
+
+      .specialized-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 30px;
+        margin-top: 40px;
+      }
+
+      .specialized-card {
+        background: var(--white);
+        padding: 40px 25px;
+        border-radius: 8px;
+        box-shadow: var(--shadow);
+        text-align: center;
+        transition: var(--transition);
+        border: 2px solid transparent;
+      }
+
+      .specialized-card:hover {
+        transform: translateY(-5px);
+        border-color: var(--accent-gold);
+        box-shadow: var(--shadow-hover);
+      }
+
+      .specialized-card i {
+        font-size: 2.5rem;
+        color: var(--primary-green);
+        margin-bottom: 20px;
+      }
+
+      /* --- SERVICE BENEFITS --- */
+      .benefits-section {
+        padding: 80px 0;
+        background-color: var(--primary-green);
+        color: var(--white);
+      }
+
+      .benefits-section h2 {
+        color: var(--white);
+      }
+
+      .benefits-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 30px;
+        margin-top: 40px;
+      }
+
+      .benefit-item {
+        text-align: center;
+        padding: 30px 20px;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 8px;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+      }
+
+      .benefit-item i {
+        font-size: 2.5rem;
+        color: var(--accent-gold);
+        margin-bottom: 20px;
+      }
+
+      .benefit-item h3 {
+        color: var(--white);
+        margin-bottom: 15px;
+      }
+
+      /* --- CTA SECTION --- */
+      .cta-section {
+        padding: 80px 0;
+        background: linear-gradient(
+            rgba(27, 77, 62, 0.9),
+            rgba(27, 77, 62, 0.9)
+          ),
+          url("https://picsum.photos/seed/constructioncta/1920/600") no-repeat
+            center center/cover;
+        color: var(--white);
+        text-align: center;
+      }
+
+      .cta-section h2 {
+        color: var(--white);
+        margin-bottom: 20px;
+      }
+
+      .cta-section p {
+        max-width: 700px;
+        margin: 0 auto 30px;
+        font-size: 1.1rem;
+      }
+
+      /* --- FOOTER --- */
+      footer {
+        background-color: #111;
+        color: #aaa;
+        padding: 60px 0 20px;
+      }
+
+      .footer-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 40px;
+        margin-bottom: 40px;
+        padding-bottom: 40px;
+        border-bottom: 1px solid #333;
+      }
+
+      .footer-col h4 {
+        color: var(--white);
+        margin-bottom: 20px;
+      }
+
+      .footer-col ul li {
+        margin-bottom: 10px;
+      }
+
+      .footer-col ul li a:hover {
+        color: var(--accent-gold);
+      }
+
+      .footer-bottom {
+        text-align: center;
+        font-size: 0.9rem;
+      }
+
+      /* --- ANIMATION CLASSES --- */
+      .fade-in-up {
+        opacity: 0;
+        transform: translateY(30px);
+        transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+      }
+
+      .fade-in-up.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* --- RESPONSIVE --- */
+      @media (max-width: 992px) {
+        .services-hero-content h1 {
+          font-size: 2.5rem;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .mobile-menu-btn {
+          display: block;
+        }
+        .nav-links {
+          position: absolute;
+          top: 100%;
+          left: 0;
+          width: 100%;
+          background-color: var(--white);
+          flex-direction: column;
+          align-items: center;
+          padding: 20px 0;
+          box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+          display: none;
+        }
+        .nav-links.active {
+          display: flex;
+        }
+        .top-bar .container {
+          flex-direction: column;
+          gap: 5px;
+        }
+        .services-hero {
+          margin-top: 150px;
+          height: 50vh;
+        }
+        .services-hero-content h1 {
+          font-size: 2rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Top Bar -->
+    <header>
+      <div class="top-bar">
+        <div class="container">
+          <div class="top-contact">
+            <span><i class="fas fa-phone-alt"></i> 9906159004</span>
+            <span
+              ><i class="fas fa-envelope"></i> Tramanconstpvtltd@gmail.com</span
+            >
+          </div>
+          <div class="top-social">
+            <span>Ganote, Ramban, J&K</span>
+          </div>
+        </div>
+      </div>
+
+      <nav class="container navbar">
+        <a href="index.html" class="logo">
+          <i class="fas fa-city"></i> TRAMAN <span>Const.</span>
+        </a>
+        <div class="mobile-menu-btn" id="mobileMenuBtn">
+          <i class="fas fa-bars"></i>
+        </div>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="#services" class="active">Services</a></li>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <!-- Services Hero Section -->
+    <section class="services-hero">
+      <div class="container services-hero-content">
+        <h1>Our Construction Services</h1>
+        <p>
+          Comprehensive infrastructure solutions tailored for the challenging
+          terrains of Jammu & Kashmir. From concept to completion, we deliver
+          excellence.
+        </p>
+        <a href="#main-services" class="btn btn-primary"
+          >Explore Our Services</a
+        >
+      </div>
+    </section>
+
+    <!-- Services Overview -->
+    <section class="services-overview">
+      <div class="container">
+        <div class="text-center fade-in-up">
+          <h2>Comprehensive Construction Solutions</h2>
+          <div class="overview-text">
+            <p>
+              At TRAMAN Construction, we offer a complete range of construction
+              services designed to meet the unique challenges of Himalayan
+              infrastructure development. Our expertise spans from basic civil
+              works to complex turnkey projects, with a special focus on
+              durability, safety, and sustainability in mountainous regions.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Services -->
+    <section id="main-services" class="main-services">
+      <div class="container">
+        <div class="text-center section-title fade-in-up">
+          <h2>Our Core Services</h2>
+        </div>
+
+        <div class="service-category-grid">
+          <!-- Civil Construction -->
+          <div class="service-category fade-in-up">
+            <div class="service-header">
+              <i class="fas fa-hard-hat"></i>
+              <h3>Civil Construction</h3>
+              <p>Building Structures That Last</p>
+            </div>
+            <div class="service-content">
+              <p>
+                Specialized in constructing durable residential, commercial, and
+                institutional buildings designed for Himalayan conditions.
+              </p>
+              <div class="service-list">
+                <h4>Key Offerings:</h4>
+                <ul>
+                  <li>Residential Complexes & Apartments</li>
+                  <li>Commercial Buildings & Malls</li>
+                  <li>Educational Institutions</li>
+                  <li>Healthcare Facilities</li>
+                  <li>Government Buildings</li>
+                  <li>Structural Retrofitting</li>
+                </ul>
+              </div>
+              <div class="service-list">
+                <h4>Our Approach:</h4>
+                <ul>
+                  <li>Earthquake-resistant designs</li>
+                  <li>Cold-weather construction techniques</li>
+                  <li>Local material optimization</li>
+                  <li>Energy-efficient building solutions</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Road Infrastructure -->
+          <div class="service-category fade-in-up">
+            <div class="service-header">
+              <i class="fas fa-road"></i>
+              <h3>Road Infrastructure</h3>
+              <p>Connecting Remote Regions</p>
+            </div>
+            <div class="service-content">
+              <p>
+                Expertise in constructing and maintaining roads, highways, and
+                bridges in challenging mountainous terrain.
+              </p>
+              <div class="service-list">
+                <h4>Key Offerings:</h4>
+                <ul>
+                  <li>Hill Road Construction</li>
+                  <li>Highway Development</li>
+                  <li>Bridge Engineering</li>
+                  <li>Tunnel Construction</li>
+                  <li>Road Widening Projects</li>
+                  <li>Maintenance & Repair</li>
+                </ul>
+              </div>
+              <div class="service-list">
+                <h4>Our Approach:</h4>
+                <ul>
+                  <li>Slope stabilization techniques</li>
+                  <li>Drainage system optimization</li>
+                  <li>Landslide-prone area management</li>
+                  <li>All-weather road construction</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Turnkey Projects -->
+          <div class="service-category fade-in-up">
+            <div class="service-header">
+              <i class="fas fa-drafting-compass"></i>
+              <h3>Turnkey Solutions</h3>
+              <p>End-to-End Project Management</p>
+            </div>
+            <div class="service-content">
+              <p>
+                Complete project delivery from initial concept and design to
+                final construction and handover.
+              </p>
+              <div class="service-list">
+                <h4>Key Offerings:</h4>
+                <ul>
+                  <li>Project Planning & Design</li>
+                  <li>Budget Management</li>
+                  <li>Quality Control Systems</li>
+                  <li>Timeline Management</li>
+                  <li>Stakeholder Coordination</li>
+                  <li>Final Handover</li>
+                </ul>
+              </div>
+              <div class="service-list">
+                <h4>Our Approach:</h4>
+                <ul>
+                  <li>Integrated project delivery</li>
+                  <li>Regular progress reporting</li>
+                  <li>Risk mitigation strategies</li>
+                  <li>Sustainability integration</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Construction Process -->
+    <section class="process-section">
+      <div class="container">
+        <div class="text-center section-title fade-in-up">
+          <h2>Our Construction Process</h2>
+          <p>Systematic approach ensuring quality at every stage</p>
+        </div>
+
+        <div class="process-steps">
+          <div class="process-step fade-in-up">
+            <div class="step-number">1</div>
+            <h3>Consultation & Planning</h3>
+            <p>
+              Initial assessment, site evaluation, and detailed project planning
+              with client input.
+            </p>
+          </div>
+          <div class="process-step fade-in-up">
+            <div class="step-number">2</div>
+            <h3>Design & Engineering</h3>
+            <p>
+              Architectural design, structural engineering, and obtaining
+              necessary approvals.
+            </p>
+          </div>
+          <div class="process-step fade-in-up">
+            <div class="step-number">3</div>
+            <h3>Material Procurement</h3>
+            <p>
+              Sourcing quality materials, transportation logistics, and
+              inventory management.
+            </p>
+          </div>
+          <div class="process-step fade-in-up">
+            <div class="step-number">4</div>
+            <h3>Construction Execution</h3>
+            <p>
+              Skilled workforce deployment, safety implementation, and quality
+              monitoring.
+            </p>
+          </div>
+          <div class="process-step fade-in-up">
+            <div class="step-number">5</div>
+            <h3>Quality Assurance</h3>
+            <p>
+              Rigorous testing, inspections, and compliance with standards at
+              every phase.
+            </p>
+          </div>
+          <div class="process-step fade-in-up">
+            <div class="step-number">6</div>
+            <h3>Project Handover</h3>
+            <p>
+              Final inspection, documentation, training, and warranty
+              commencement.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Specialized Services -->
+    <section class="specialized-services">
+      <div class="container">
+        <div class="text-center section-title fade-in-up">
+          <h2>Specialized Construction Services</h2>
+          <p>Expert solutions for specific construction challenges</p>
+        </div>
+
+        <div class="specialized-grid">
+          <div class="specialized-card fade-in-up">
+            <i class="fas fa-mountain"></i>
+            <h3>Hill Slope Stabilization</h3>
+            <p>
+              Specialized techniques for constructing in landslide-prone areas
+              of Jammu & Kashmir.
+            </p>
+          </div>
+          <div class="specialized-card fade-in-up">
+            <i class="fas fa-snowflake"></i>
+            <h3>Cold Weather Construction</h3>
+            <p>
+              Adapted methods for construction during harsh winter conditions in
+              Himalayan regions.
+            </p>
+          </div>
+          <div class="specialized-card fade-in-up">
+            <i class="fas fa-tint"></i>
+            <h3>Waterproofing Solutions</h3>
+            <p>
+              Advanced waterproofing for buildings in high rainfall and snowmelt
+              areas.
+            </p>
+          </div>
+          <div class="specialized-card fade-in-up">
+            <i class="fas fa-bolt"></i>
+            <h3>Electrical & Plumbing</h3>
+            <p>
+              Complete MEP services with focus on energy efficiency and
+              durability.
+            </p>
+          </div>
+          <div class="specialized-card fade-in-up">
+            <i class="fas fa-recycle"></i>
+            <h3>Green Construction</h3>
+            <p>
+              Eco-friendly building practices using sustainable materials and
+              techniques.
+            </p>
+          </div>
+          <div class="specialized-card fade-in-up">
+            <i class="fas fa-tools"></i>
+            <h3>Maintenance Services</h3>
+            <p>
+              Post-construction maintenance, repairs, and facility management
+              solutions.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Service Benefits -->
+    <section class="benefits-section">
+      <div class="container">
+        <div class="text-center section-title fade-in-up">
+          <h2>Why Choose Our Services</h2>
+        </div>
+
+        <div class="benefits-grid">
+          <div class="benefit-item fade-in-up">
+            <i class="fas fa-award"></i>
+            <h3>Proven Expertise</h3>
+            <p>
+              10+ years of experience in Himalayan construction with 40+
+              successful projects.
+            </p>
+          </div>
+          <div class="benefit-item fade-in-up">
+            <i class="fas fa-users"></i>
+            <h3>Skilled Workforce</h3>
+            <p>
+              200+ trained professionals including engineers, technicians, and
+              skilled laborers.
+            </p>
+          </div>
+          <div class="benefit-item fade-in-up">
+            <i class="fas fa-shield-alt"></i>
+            <h3>Safety Commitment</h3>
+            <p>
+              Zero tolerance for safety violations with comprehensive on-site
+              safety protocols.
+            </p>
+          </div>
+          <div class="benefit-item fade-in-up">
+            <i class="fas fa-clock"></i>
+            <h3>Timely Delivery</h3>
+            <p>
+              95% of projects completed on or before schedule through efficient
+              project management.
+            </p>
+          </div>
+          <div class="benefit-item fade-in-up">
+            <i class="fas fa-handshake"></i>
+            <h3>Client Partnership</h3>
+            <p>
+              Collaborative approach with transparent communication throughout
+              the project.
+            </p>
+          </div>
+          <div class="benefit-item fade-in-up">
+            <i class="fas fa-rupee-sign"></i>
+            <h3>Cost-Effective</h3>
+            <p>
+              Optimized solutions without compromising quality, offering best
+              value for investment.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+      <div class="container">
+        <h2 class="fade-in-up">Ready to Start Your Construction Project?</h2>
+        <p class="fade-in-up">
+          Whether you're planning a residential building, road construction, or
+          commercial complex, our team is ready to provide expert guidance and
+          execution. Contact us for a free consultation and customized quote.
+        </p>
+        <div class="cta-buttons fade-in-up">
+          <a
+            href="contact.html"
+            class="btn btn-primary"
+            style="margin-right: 15px"
+            >Request a Quote</a
+          >
+          <a
+            href="tel:9906159004"
+            class="btn"
+            style="
+              background: transparent;
+              border: 2px solid var(--white);
+              color: var(--white);
+            "
+            >Call Now: 9906159004</a
+          >
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-col">
+            <a
+              href="index.html"
+              class="logo"
+              style="margin-bottom: 15px; color: var(--white)"
+            >
+              TRAMAN <span>Const.</span>
+            </a>
+            <p>
+              Building the infrastructure of tomorrow with the strength of
+              today. Trusted partners in construction since inception.
+            </p>
+          </div>
+          <div class="footer-col">
+            <h4>Quick Links</h4>
+            <ul>
+              <li><a href="index.html">Home</a></li>
+              <li><a href="about.html">About Us</a></li>
+              <li><a href="#services">Services</a></li>
+              <li><a href="projects.html">Projects</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Our Services</h4>
+            <ul>
+              <li><a href="#main-services">Civil Construction</a></li>
+              <li><a href="#main-services">Road Infrastructure</a></li>
+              <li><a href="#main-services">Turnkey Projects</a></li>
+              <li><a href="#specialized">Specialized Services</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Contact Info</h4>
+            <ul>
+              <li>
+                <i
+                  class="fas fa-map-marker-alt"
+                  style="margin-right: 8px; color: var(--accent-gold)"
+                ></i>
+                Ganote, Ramban, J&K
+              </li>
+              <li>
+                <i
+                  class="fas fa-phone"
+                  style="margin-right: 8px; color: var(--accent-gold)"
+                ></i>
+                9906159004
+              </li>
+              <li>
+                <i
+                  class="fas fa-envelope"
+                  style="margin-right: 8px; color: var(--accent-gold)"
+                ></i>
+                Tramanconstpvtltd@gmail.com
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>&copy; 2023 TRAMAN Construction Pvt. Ltd. All Rights Reserved.</p>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // --- Mobile Menu Toggle ---
+      const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+      const navLinks = document.getElementById("navLinks");
+
+      mobileMenuBtn.addEventListener("click", () => {
+        navLinks.classList.toggle("active");
+        const icon = mobileMenuBtn.querySelector("i");
+        if (navLinks.classList.contains("active")) {
+          icon.classList.remove("fa-bars");
+          icon.classList.add("fa-times");
+        } else {
+          icon.classList.remove("fa-times");
+          icon.classList.add("fa-bars");
+        }
+      });
+
+      // Close mobile menu when a link is clicked
+      document.querySelectorAll(".nav-links a").forEach((link) => {
+        link.addEventListener("click", () => {
+          navLinks.classList.remove("active");
+          mobileMenuBtn.querySelector("i").classList.remove("fa-times");
+          mobileMenuBtn.querySelector("i").classList.add("fa-bars");
+        });
+      });
+
+      // --- Scroll Animations ---
+      const observerOptions = {
+        root: null,
+        rootMargin: "0px",
+        threshold: 0.1,
+      };
+
+      const observer = new IntersectionObserver((entries, observer) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      }, observerOptions);
+
+      const animatedElements = document.querySelectorAll(".fade-in-up");
+      animatedElements.forEach((el) => observer.observe(el));
+
+      // --- Navbar Scroll Effect ---
+      window.addEventListener("scroll", () => {
+        const header = document.querySelector("header");
+        if (window.scrollY > 50) {
+          header.style.boxShadow = "0 2px 15px rgba(0,0,0,0.2)";
+        } else {
+          header.style.boxShadow = "0 2px 10px rgba(0,0,0,0.1)";
+        }
+      });
+    </script>
+  </body>
+</html>

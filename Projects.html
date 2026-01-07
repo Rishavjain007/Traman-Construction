@@ -1,0 +1,1783 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Our Projects | TRAMAN Construction Pvt. Ltd.</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Roboto:wght@300;400;500;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Font Awesome for Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+
+    <style>
+      /* --- CSS VARIABLES & RESET --- */
+      :root {
+        --primary-green: #1b4d3e; /* Deep Green - Trust & Stability */
+        --secondary-green: #143d31;
+        --accent-gold: #d4af37; /* Gold/Yellow - Premium & Construction Safety */
+        --accent-yellow: #f5a623;
+        --text-dark: #222222;
+        --text-light: #555555;
+        --white: #ffffff;
+        --light-bg: #f4f4f4;
+        --medium-bg: #e8f5f0;
+        --transition: all 0.3s ease;
+        --shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        --shadow-hover: 0 10px 25px rgba(0, 0, 0, 0.15);
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: "Roboto", sans-serif;
+        color: var(--text-dark);
+        line-height: 1.6;
+        overflow-x: hidden;
+      }
+
+      h1,
+      h2,
+      h3,
+      h4,
+      h5,
+      h6 {
+        font-family: "Montserrat", sans-serif;
+        font-weight: 700;
+        margin-bottom: 1rem;
+        color: var(--primary-green);
+      }
+
+      a {
+        text-decoration: none;
+        color: inherit;
+        transition: var(--transition);
+      }
+
+      ul {
+        list-style: none;
+      }
+
+      img {
+        max-width: 100%;
+        display: block;
+      }
+
+      /* --- UTILITIES --- */
+      .container {
+        width: 90%;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 15px;
+      }
+
+      .section-padding {
+        padding: 80px 0;
+      }
+
+      .text-center {
+        text-align: center;
+      }
+
+      .section-title {
+        margin-bottom: 50px;
+        position: relative;
+        display: inline-block;
+      }
+
+      .section-title::after {
+        content: "";
+        display: block;
+        width: 60px;
+        height: 4px;
+        background-color: var(--accent-gold);
+        margin: 10px auto 0;
+      }
+
+      .btn {
+        display: inline-block;
+        padding: 12px 30px;
+        font-family: "Montserrat", sans-serif;
+        font-weight: 600;
+        text-transform: uppercase;
+        border-radius: 4px;
+        cursor: pointer;
+        border: none;
+        transition: var(--transition);
+      }
+
+      .btn-primary {
+        background-color: var(--accent-gold);
+        color: var(--white);
+      }
+
+      .btn-primary:hover {
+        background-color: #b5922b;
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-hover);
+      }
+
+      .btn-outline {
+        background: transparent;
+        border: 2px solid var(--primary-green);
+        color: var(--primary-green);
+      }
+
+      .btn-outline:hover {
+        background-color: var(--primary-green);
+        color: var(--white);
+      }
+
+      /* --- HEADER & NAVIGATION --- */
+      header {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        background-color: var(--white);
+        z-index: 1000;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      }
+
+      .top-bar {
+        background-color: var(--primary-green);
+        color: var(--white);
+        padding: 8px 0;
+        font-size: 0.85rem;
+      }
+
+      .top-bar .container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .top-contact span {
+        margin-right: 20px;
+      }
+
+      .navbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 15px 0;
+      }
+
+      .logo {
+        font-size: 1.8rem;
+        font-weight: 800;
+        color: var(--primary-green);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .logo span {
+        color: var(--accent-gold);
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 30px;
+      }
+
+      .nav-links a {
+        font-weight: 600;
+        color: var(--text-dark);
+        position: relative;
+      }
+
+      .nav-links a::after {
+        content: "";
+        position: absolute;
+        width: 0;
+        height: 2px;
+        bottom: -5px;
+        left: 0;
+        background-color: var(--accent-gold);
+        transition: var(--transition);
+      }
+
+      .nav-links a:hover::after,
+      .nav-links a.active::after {
+        width: 100%;
+      }
+
+      .mobile-menu-btn {
+        display: none;
+        font-size: 1.5rem;
+        cursor: pointer;
+        color: var(--primary-green);
+      }
+
+      /* --- PROJECTS HERO --- */
+      .projects-hero {
+        height: 60vh;
+        background: linear-gradient(
+            rgba(27, 77, 62, 0.85),
+            rgba(27, 77, 62, 0.9)
+          ),
+          url("https://picsum.photos/seed/projectshero/1920/1080") no-repeat
+            center center/cover;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        color: var(--white);
+        margin-top: 120px;
+        margin-bottom: 50px;
+      }
+
+      .projects-hero-content h1 {
+        font-size: 3.5rem;
+        margin-bottom: 20px;
+        color: var(--white);
+        text-transform: uppercase;
+        letter-spacing: 2px;
+      }
+
+      .projects-hero-content p {
+        font-size: 1.2rem;
+        max-width: 800px;
+        margin: 0 auto 30px;
+      }
+
+      /* --- PROJECT FILTER --- */
+      .project-filter {
+        padding: 40px 0 20px;
+        background-color: var(--light-bg);
+      }
+
+      .filter-container {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 15px;
+        margin-bottom: 30px;
+      }
+
+      .filter-btn {
+        padding: 10px 25px;
+        background: var(--white);
+        border: 2px solid var(--primary-green);
+        border-radius: 30px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: var(--transition);
+      }
+
+      .filter-btn:hover,
+      .filter-btn.active {
+        background-color: var(--primary-green);
+        color: var(--white);
+      }
+
+      /* --- PROJECTS GRID --- */
+      .projects-grid-section {
+        padding: 60px 0;
+        background-color: var(--white);
+      }
+
+      .projects-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+        gap: 30px;
+      }
+
+      .project-card {
+        background: var(--white);
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: var(--shadow);
+        transition: var(--transition);
+      }
+
+      .project-card:hover {
+        transform: translateY(-10px);
+        box-shadow: var(--shadow-hover);
+      }
+
+      .project-img {
+        height: 250px;
+        overflow: hidden;
+        position: relative;
+      }
+
+      .project-img img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.5s ease;
+      }
+
+      .project-card:hover .project-img img {
+        transform: scale(1.1);
+      }
+
+      .project-badge {
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        background-color: var(--accent-gold);
+        color: var(--white);
+        padding: 5px 15px;
+        border-radius: 4px;
+        font-size: 0.8rem;
+        font-weight: 600;
+        text-transform: uppercase;
+      }
+
+      .project-info {
+        padding: 25px;
+      }
+
+      .project-category {
+        color: var(--accent-gold);
+        font-weight: 600;
+        font-size: 0.9rem;
+        text-transform: uppercase;
+        margin-bottom: 10px;
+        display: block;
+      }
+
+      .project-title {
+        font-size: 1.3rem;
+        margin-bottom: 15px;
+        color: var(--primary-green);
+      }
+
+      .project-meta {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 15px;
+        font-size: 0.9rem;
+        color: var(--text-light);
+      }
+
+      .project-meta span {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+      }
+
+      .project-desc {
+        margin-bottom: 20px;
+        color: var(--text-light);
+      }
+
+      .project-features {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-bottom: 20px;
+      }
+
+      .feature-tag {
+        background-color: var(--light-bg);
+        padding: 5px 12px;
+        border-radius: 4px;
+        font-size: 0.85rem;
+        color: var(--text-dark);
+      }
+
+      /* --- FEATURED PROJECTS --- */
+      .featured-projects {
+        padding: 80px 0;
+        background-color: var(--medium-bg);
+      }
+
+      .featured-project-card {
+        background: var(--white);
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: var(--shadow);
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        margin-bottom: 60px;
+      }
+
+      .featured-img {
+        height: 400px;
+        overflow: hidden;
+      }
+
+      .featured-img img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.5s ease;
+      }
+
+      .featured-project-card:hover .featured-img img {
+        transform: scale(1.05);
+      }
+
+      .featured-content {
+        padding: 40px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+
+      .featured-content .project-badge {
+        position: static;
+        display: inline-block;
+        margin-bottom: 15px;
+      }
+
+      .project-stats {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+        margin: 25px 0;
+      }
+
+      .stat-item {
+        text-align: center;
+        padding: 15px;
+        background-color: var(--light-bg);
+        border-radius: 8px;
+      }
+
+      .stat-number {
+        font-size: 1.8rem;
+        font-weight: 700;
+        color: var(--primary-green);
+        margin-bottom: 5px;
+      }
+
+      .stat-label {
+        font-size: 0.9rem;
+        color: var(--text-light);
+      }
+
+      /* --- PROJECT TIMELINE --- */
+      .timeline-section {
+        padding: 80px 0;
+        background-color: var(--white);
+      }
+
+      .timeline-container {
+        position: relative;
+        max-width: 800px;
+        margin: 0 auto;
+      }
+
+      .timeline-container::before {
+        content: "";
+        position: absolute;
+        width: 4px;
+        background-color: var(--primary-green);
+        top: 0;
+        bottom: 0;
+        left: 50%;
+        margin-left: -2px;
+      }
+
+      .timeline-item {
+        padding: 10px 40px;
+        position: relative;
+        width: 50%;
+        box-sizing: border-box;
+        margin-bottom: 40px;
+      }
+
+      .timeline-item:nth-child(odd) {
+        left: 0;
+      }
+
+      .timeline-item:nth-child(even) {
+        left: 50%;
+      }
+
+      .timeline-content {
+        padding: 20px;
+        background-color: var(--light-bg);
+        border-radius: 8px;
+        position: relative;
+        box-shadow: var(--shadow);
+      }
+
+      .timeline-content h3 {
+        margin-bottom: 10px;
+      }
+
+      .timeline-date {
+        color: var(--accent-gold);
+        font-weight: 600;
+        margin-bottom: 10px;
+      }
+
+      .timeline-item:nth-child(odd) .timeline-content::after {
+        content: "";
+        position: absolute;
+        width: 20px;
+        height: 20px;
+        right: -10px;
+        background-color: var(--light-bg);
+        top: 20px;
+        border-radius: 50%;
+        z-index: 1;
+      }
+
+      .timeline-item:nth-child(even) .timeline-content::after {
+        content: "";
+        position: absolute;
+        width: 20px;
+        height: 20px;
+        left: -10px;
+        background-color: var(--light-bg);
+        top: 20px;
+        border-radius: 50%;
+        z-index: 1;
+      }
+
+      .timeline-item::after {
+        content: "";
+        position: absolute;
+        width: 20px;
+        height: 20px;
+        right: -10px;
+        background-color: var(--accent-gold);
+        top: 20px;
+        border-radius: 50%;
+        z-index: 1;
+      }
+
+      .timeline-item:nth-child(even)::after {
+        left: -10px;
+      }
+
+      /* --- CLIENT TESTIMONIALS --- */
+      .testimonials-section {
+        padding: 80px 0;
+        background-color: var(--primary-green);
+        color: var(--white);
+      }
+
+      .testimonials-section h2 {
+        color: var(--white);
+      }
+
+      .testimonials-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 30px;
+        margin-top: 40px;
+      }
+
+      .testimonial-card {
+        background: rgba(255, 255, 255, 0.1);
+        padding: 30px;
+        border-radius: 8px;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+      }
+
+      .testimonial-text {
+        font-style: italic;
+        margin-bottom: 20px;
+        line-height: 1.8;
+      }
+
+      .testimonial-author {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+      }
+
+      .author-img {
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        overflow: hidden;
+      }
+
+      .author-info h4 {
+        color: var(--white);
+        margin-bottom: 5px;
+      }
+
+      .author-info span {
+        color: rgba(255, 255, 255, 0.7);
+        font-size: 0.9rem;
+      }
+
+      /* --- CTA SECTION --- */
+      .cta-section {
+        padding: 80px 0;
+        background: linear-gradient(
+            rgba(27, 77, 62, 0.9),
+            rgba(27, 77, 62, 0.9)
+          ),
+          url("https://picsum.photos/seed/projectcta/1920/600") no-repeat center
+            center/cover;
+        color: var(--white);
+        text-align: center;
+      }
+
+      .cta-section h2 {
+        color: var(--white);
+        margin-bottom: 20px;
+      }
+
+      .cta-section p {
+        max-width: 700px;
+        margin: 0 auto 30px;
+        font-size: 1.1rem;
+      }
+
+      /* --- FOOTER --- */
+      footer {
+        background-color: #111;
+        color: #aaa;
+        padding: 60px 0 20px;
+      }
+
+      .footer-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 40px;
+        margin-bottom: 40px;
+        padding-bottom: 40px;
+        border-bottom: 1px solid #333;
+      }
+
+      .footer-col h4 {
+        color: var(--white);
+        margin-bottom: 20px;
+      }
+
+      .footer-col ul li {
+        margin-bottom: 10px;
+      }
+
+      .footer-col ul li a:hover {
+        color: var(--accent-gold);
+      }
+
+      .footer-bottom {
+        text-align: center;
+        font-size: 0.9rem;
+      }
+
+      /* --- ANIMATION CLASSES --- */
+      .fade-in-up {
+        opacity: 0;
+        transform: translateY(30px);
+        transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+      }
+
+      .fade-in-up.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* --- MODAL STYLES --- */
+      .modal {
+        display: none;
+        position: fixed;
+        z-index: 2000;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.8);
+        overflow-y: auto;
+      }
+
+      .modal-content {
+        background-color: var(--white);
+        margin: 5% auto;
+        width: 90%;
+        max-width: 1000px;
+        border-radius: 10px;
+        overflow: hidden;
+        animation: modalSlideIn 0.5s ease;
+      }
+
+      @keyframes modalSlideIn {
+        from {
+          transform: translateY(-100px);
+          opacity: 0;
+        }
+        to {
+          transform: translateY(0);
+          opacity: 1;
+        }
+      }
+
+      .close-modal {
+        position: absolute;
+        right: 20px;
+        top: 10px;
+        font-size: 2rem;
+        color: var(--white);
+        cursor: pointer;
+        z-index: 2001;
+      }
+
+      /* --- RESPONSIVE --- */
+      @media (max-width: 992px) {
+        .projects-hero-content h1 {
+          font-size: 2.5rem;
+        }
+        .featured-project-card {
+          grid-template-columns: 1fr;
+        }
+        .featured-img {
+          height: 300px;
+        }
+        .timeline-container::before {
+          left: 31px;
+        }
+        .timeline-item {
+          width: 100%;
+          padding-left: 70px;
+          padding-right: 25px;
+        }
+        .timeline-item:nth-child(even) {
+          left: 0;
+        }
+        .timeline-item::after {
+          left: 21px;
+        }
+        .timeline-item:nth-child(even)::after {
+          left: 21px;
+        }
+        .timeline-content::after {
+          display: none;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .mobile-menu-btn {
+          display: block;
+        }
+        .nav-links {
+          position: absolute;
+          top: 100%;
+          left: 0;
+          width: 100%;
+          background-color: var(--white);
+          flex-direction: column;
+          align-items: center;
+          padding: 20px 0;
+          box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+          display: none;
+        }
+        .nav-links.active {
+          display: flex;
+        }
+        .top-bar .container {
+          flex-direction: column;
+          gap: 5px;
+        }
+        .projects-hero {
+          margin-top: 150px;
+          height: 50vh;
+        }
+        .projects-hero-content h1 {
+          font-size: 2rem;
+        }
+        .projects-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Top Bar -->
+    <header>
+      <div class="top-bar">
+        <div class="container">
+          <div class="top-contact">
+            <span><i class="fas fa-phone-alt"></i> 9906159004</span>
+            <span
+              ><i class="fas fa-envelope"></i> Tramanconstpvtltd@gmail.com</span
+            >
+          </div>
+          <div class="top-social">
+            <span>Ganote, Ramban, J&K</span>
+          </div>
+        </div>
+      </div>
+
+      <nav class="container navbar">
+        <a href="index.html" class="logo">
+          <i class="fas fa-city"></i> TRAMAN <span>Const.</span>
+        </a>
+        <div class="mobile-menu-btn" id="mobileMenuBtn">
+          <i class="fas fa-bars"></i>
+        </div>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="#projects" class="active">Projects</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <!-- Projects Hero Section -->
+    <section class="projects-hero">
+      <div class="container projects-hero-content">
+        <h1>Our Project Portfolio</h1>
+        <p>
+          Showcasing excellence in infrastructure development across Jammu &
+          Kashmir. Browse through our completed and ongoing projects that
+          demonstrate our commitment to quality and innovation.
+        </p>
+        <a href="#featured-projects" class="btn btn-primary"
+          >View Featured Projects</a
+        >
+      </div>
+    </section>
+
+    <!-- Project Filter -->
+    <section class="project-filter">
+      <div class="container">
+        <div class="text-center fade-in-up">
+          <h3>Filter Projects by Category</h3>
+        </div>
+        <div class="filter-container">
+          <button class="filter-btn active" data-filter="all">
+            All Projects
+          </button>
+          <button class="filter-btn" data-filter="roads">
+            Road Infrastructure
+          </button>
+          <button class="filter-btn" data-filter="bridges">Bridges</button>
+          <button class="filter-btn" data-filter="commercial">
+            Commercial
+          </button>
+          <button class="filter-btn" data-filter="residential">
+            Residential
+          </button>
+          <button class="filter-btn" data-filter="ongoing">
+            Ongoing Projects
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects Grid -->
+    <section class="projects-grid-section">
+      <div class="container">
+        <div class="text-center section-title fade-in-up">
+          <h2>Completed Projects</h2>
+        </div>
+
+        <div class="projects-grid">
+          <!-- Project 1 -->
+          <div class="project-card fade-in-up" data-category="roads">
+            <div class="project-img">
+              <img
+                src="https://picsum.photos/seed/roadproject1/400/300"
+                alt="Highway Development"
+              />
+              <span class="project-badge">Completed</span>
+            </div>
+            <div class="project-info">
+              <span class="project-category">Road Infrastructure</span>
+              <h3 class="project-title">Ramban-Ganote Highway Development</h3>
+              <div class="project-meta">
+                <span><i class="fas fa-map-marker-alt"></i> Ramban, J&K</span>
+                <span
+                  ><i class="fas fa-calendar-alt"></i> Jan 2022 - Dec 2022</span
+                >
+              </div>
+              <p class="project-desc">
+                Construction of 15km highway connecting remote villages with
+                improved drainage systems and landslide protection measures.
+              </p>
+              <div class="project-features">
+                <span class="feature-tag">15km Length</span>
+                <span class="feature-tag">3 Bridges</span>
+                <span class="feature-tag">Drainage System</span>
+              </div>
+              <button
+                class="btn btn-outline view-project-details"
+                data-project="1"
+              >
+                View Details
+              </button>
+            </div>
+          </div>
+
+          <!-- Project 2 -->
+          <div class="project-card fade-in-up" data-category="commercial">
+            <div class="project-img">
+              <img
+                src="https://picsum.photos/seed/commercialproject/400/300"
+                alt="Commercial Complex"
+              />
+              <span class="project-badge">Completed</span>
+            </div>
+            <div class="project-info">
+              <span class="project-category">Commercial</span>
+              <h3 class="project-title">Jammu Commercial Complex</h3>
+              <div class="project-meta">
+                <span><i class="fas fa-map-marker-alt"></i> Jammu City</span>
+                <span
+                  ><i class="fas fa-calendar-alt"></i> Mar 2021 - Nov 2022</span
+                >
+              </div>
+              <p class="project-desc">
+                Four-story commercial complex with 30 retail spaces, office
+                facilities, and underground parking for 50 vehicles.
+              </p>
+              <div class="project-features">
+                <span class="feature-tag">G+4 Structure</span>
+                <span class="feature-tag">30 Shops</span>
+                <span class="feature-tag">Parking Facility</span>
+              </div>
+              <button
+                class="btn btn-outline view-project-details"
+                data-project="2"
+              >
+                View Details
+              </button>
+            </div>
+          </div>
+
+          <!-- Project 3 -->
+          <div class="project-card fade-in-up" data-category="bridges">
+            <div class="project-img">
+              <img
+                src="https://picsum.photos/seed/bridgeproject/400/300"
+                alt="Bridge Construction"
+              />
+              <span class="project-badge">Completed</span>
+            </div>
+            <div class="project-info">
+              <span class="project-category">Bridges</span>
+              <h3 class="project-title">Chenab Valley Bridge</h3>
+              <div class="project-meta">
+                <span><i class="fas fa-map-marker-alt"></i> Chenab Valley</span>
+                <span
+                  ><i class="fas fa-calendar-alt"></i> Jun 2020 - May 2021</span
+                >
+              </div>
+              <p class="project-desc">
+                150-meter bridge construction over Chenab river with
+                earthquake-resistant design for enhanced connectivity.
+              </p>
+              <div class="project-features">
+                <span class="feature-tag">150m Span</span>
+                <span class="feature-tag">Earthquake Resistant</span>
+                <span class="feature-tag">Steel Structure</span>
+              </div>
+              <button
+                class="btn btn-outline view-project-details"
+                data-project="3"
+              >
+                View Details
+              </button>
+            </div>
+          </div>
+
+          <!-- Project 4 -->
+          <div class="project-card fade-in-up" data-category="residential">
+            <div class="project-img">
+              <img
+                src="https://picsum.photos/seed/residentialproject/400/300"
+                alt="Residential Complex"
+              />
+              <span class="project-badge">Completed</span>
+            </div>
+            <div class="project-info">
+              <span class="project-category">Residential</span>
+              <h3 class="project-title">Hill View Apartments</h3>
+              <div class="project-meta">
+                <span><i class="fas fa-map-marker-alt"></i> Ramban</span>
+                <span
+                  ><i class="fas fa-calendar-alt"></i> Sep 2019 - Aug 2021</span
+                >
+              </div>
+              <p class="project-desc">
+                Gated residential community with 24 apartments, community
+                center, and landscaped gardens in Ramban.
+              </p>
+              <div class="project-features">
+                <span class="feature-tag">24 Apartments</span>
+                <span class="feature-tag">Gated Community</span>
+                <span class="feature-tag">Landscaped Gardens</span>
+              </div>
+              <button
+                class="btn btn-outline view-project-details"
+                data-project="4"
+              >
+                View Details
+              </button>
+            </div>
+          </div>
+
+          <!-- Project 5 -->
+          <div class="project-card fade-in-up" data-category="roads">
+            <div class="project-img">
+              <img
+                src="https://picsum.photos/seed/roadproject2/400/300"
+                alt="Hill Road Construction"
+              />
+              <span class="project-badge">Completed</span>
+            </div>
+            <div class="project-info">
+              <span class="project-category">Road Infrastructure</span>
+              <h3 class="project-title">Mountain Access Road</h3>
+              <div class="project-meta">
+                <span><i class="fas fa-map-marker-alt"></i> Doda District</span>
+                <span
+                  ><i class="fas fa-calendar-alt"></i> Jan 2020 - Dec 2020</span
+                >
+              </div>
+              <p class="project-desc">
+                Construction of 25km hill road with slope stabilization and
+                retaining walls for remote village connectivity.
+              </p>
+              <div class="project-features">
+                <span class="feature-tag">25km Length</span>
+                <span class="feature-tag">Slope Stabilization</span>
+                <span class="feature-tag">Retaining Walls</span>
+              </div>
+              <button
+                class="btn btn-outline view-project-details"
+                data-project="5"
+              >
+                View Details
+              </button>
+            </div>
+          </div>
+
+          <!-- Project 6 -->
+          <div class="project-card fade-in-up" data-category="commercial">
+            <div class="project-img">
+              <img
+                src="https://picsum.photos/seed/marketcomplex/400/300"
+                alt="Market Complex"
+              />
+              <span class="project-badge">Ongoing</span>
+            </div>
+            <div class="project-info">
+              <span class="project-category">Commercial</span>
+              <h3 class="project-title">Ganote Market Complex</h3>
+              <div class="project-meta">
+                <span
+                  ><i class="fas fa-map-marker-alt"></i> Ganote, Ramban</span
+                >
+                <span><i class="fas fa-calendar-alt"></i> Ongoing</span>
+              </div>
+              <p class="project-desc">
+                Modern market complex with 50 shops, community hall, and public
+                amenities currently under construction.
+              </p>
+              <div class="project-features">
+                <span class="feature-tag">50 Shops</span>
+                <span class="feature-tag">Community Hall</span>
+                <span class="feature-tag">Public Amenities</span>
+              </div>
+              <button
+                class="btn btn-outline view-project-details"
+                data-project="6"
+              >
+                View Details
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Projects -->
+    <section id="featured-projects" class="featured-projects">
+      <div class="container">
+        <div class="text-center section-title fade-in-up">
+          <h2>Featured Projects</h2>
+          <p>Our flagship projects that showcase engineering excellence</p>
+        </div>
+
+        <!-- Featured Project 1 -->
+        <div class="featured-project-card fade-in-up">
+          <div class="featured-img">
+            <img
+              src="https://picsum.photos/seed/featuredproject1/800/600"
+              alt="Major Highway Project"
+            />
+          </div>
+          <div class="featured-content">
+            <span class="project-badge">Featured Project</span>
+            <h3>National Highway 44 Widening Project</h3>
+            <p>
+              Major highway widening and improvement project along a 30km
+              stretch of NH-44 in Ramban district. This challenging project
+              involved slope cutting, tunnel reinforcement, and construction of
+              multiple retaining walls in difficult mountainous terrain.
+            </p>
+
+            <div class="project-stats">
+              <div class="stat-item">
+                <div class="stat-number">30km</div>
+                <div class="stat-label">Road Length</div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-number">18</div>
+                <div class="stat-label">Months</div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-number">150+</div>
+                <div class="stat-label">Workers</div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-number">₹45Cr</div>
+                <div class="stat-label">Project Value</div>
+              </div>
+            </div>
+
+            <div class="project-features">
+              <span class="feature-tag">Slope Stabilization</span>
+              <span class="feature-tag">Tunnel Reinforcement</span>
+              <span class="feature-tag">Advanced Drainage</span>
+              <span class="feature-tag">Safety Barriers</span>
+            </div>
+
+            <button
+              class="btn btn-primary view-project-details"
+              data-project="7"
+              style="margin-top: 20px"
+            >
+              Full Case Study
+            </button>
+          </div>
+        </div>
+
+        <!-- Featured Project 2 -->
+        <div class="featured-project-card fade-in-up">
+          <div class="featured-content">
+            <span class="project-badge">Featured Project</span>
+            <h3>Government Hospital Complex</h3>
+            <p>
+              Construction of a 100-bed government hospital with modern
+              facilities including emergency ward, operation theaters,
+              diagnostic center, and staff quarters. The project was completed
+              within stringent deadlines while maintaining highest quality
+              standards.
+            </p>
+
+            <div class="project-stats">
+              <div class="stat-item">
+                <div class="stat-number">100</div>
+                <div class="stat-label">Beds</div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-number">24</div>
+                <div class="stat-label">Months</div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-number">5</div>
+                <div class="stat-label">Operation Theaters</div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-number">₹32Cr</div>
+                <div class="stat-label">Project Value</div>
+              </div>
+            </div>
+
+            <div class="project-features">
+              <span class="feature-tag">Earthquake Resistant</span>
+              <span class="feature-tag">Modern HVAC</span>
+              <span class="feature-tag">Modular OT</span>
+              <span class="feature-tag">Green Building</span>
+            </div>
+
+            <button
+              class="btn btn-primary view-project-details"
+              data-project="8"
+              style="margin-top: 20px"
+            >
+              Full Case Study
+            </button>
+          </div>
+          <div class="featured-img">
+            <img
+              src="https://picsum.photos/seed/hospitalproject/800/600"
+              alt="Hospital Complex"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Project Timeline -->
+    <section class="timeline-section">
+      <div class="container">
+        <div class="text-center section-title fade-in-up">
+          <h2>Project Milestones</h2>
+          <p>Our journey of growth and achievement</p>
+        </div>
+
+        <div class="timeline-container fade-in-up">
+          <div class="timeline-item">
+            <div class="timeline-content">
+              <div class="timeline-date">2023</div>
+              <h3>Ganote Market Complex</h3>
+              <p>
+                Started construction of modern market complex with 50 shops and
+                community facilities in Ganote, Ramban.
+              </p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-content">
+              <div class="timeline-date">2022</div>
+              <h3>NH-44 Widening Project</h3>
+              <p>
+                Successfully completed 30km highway widening project with
+                advanced slope stabilization techniques.
+              </p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-content">
+              <div class="timeline-date">2021</div>
+              <h3>Government Hospital</h3>
+              <p>
+                Completed 100-bed government hospital complex with modern
+                medical facilities in record time.
+              </p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-content">
+              <div class="timeline-date">2020</div>
+              <h3>Chenab Valley Bridge</h3>
+              <p>
+                Constructed 150-meter earthquake-resistant bridge improving
+                connectivity in Chenab Valley region.
+              </p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-content">
+              <div class="timeline-date">2019</div>
+              <h3>Hill View Apartments</h3>
+              <p>
+                Completed first major residential project - 24 apartment gated
+                community in Ramban.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Client Testimonials -->
+    <section class="testimonials-section">
+      <div class="container">
+        <div class="text-center section-title fade-in-up">
+          <h2>Client Testimonials</h2>
+          <p>What our clients say about our projects</p>
+        </div>
+
+        <div class="testimonials-grid">
+          <div class="testimonial-card fade-in-up">
+            <div class="testimonial-text">
+              "TRAMAN Construction completed our highway project ahead of
+              schedule while maintaining exceptional quality standards. Their
+              expertise in hill road construction is remarkable."
+            </div>
+            <div class="testimonial-author">
+              <div class="author-img">
+                <img
+                  src="https://picsum.photos/seed/client1/100/100"
+                  alt="Client"
+                />
+              </div>
+              <div class="author-info">
+                <h4>Rajesh Kumar</h4>
+                <span>Project Director, NHAI</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="testimonial-card fade-in-up">
+            <div class="testimonial-text">
+              "The commercial complex built by TRAMAN has exceeded our
+              expectations. Their attention to detail and commitment to
+              deadlines made the entire process smooth."
+            </div>
+            <div class="testimonial-author">
+              <div class="author-img">
+                <img
+                  src="https://picsum.photos/seed/client2/100/100"
+                  alt="Client"
+                />
+              </div>
+              <div class="author-info">
+                <h4>Priya Sharma</h4>
+                <span>Property Developer, Jammu</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="testimonial-card fade-in-up">
+            <div class="testimonial-text">
+              "Working with TRAMAN on the hospital project was a pleasure. Their
+              team's technical expertise and problem-solving abilities were
+              crucial for this complex project."
+            </div>
+            <div class="testimonial-author">
+              <div class="author-img">
+                <img
+                  src="https://picsum.photos/seed/client3/100/100"
+                  alt="Client"
+                />
+              </div>
+              <div class="author-info">
+                <h4>Dr. Amit Gupta</h4>
+                <span>Medical Superintendent</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+      <div class="container">
+        <h2 class="fade-in-up">Have a Construction Project in Mind?</h2>
+        <p class="fade-in-up">
+          Let us bring the same excellence and dedication to your next project.
+          Contact us today to discuss how we can help turn your vision into
+          reality.
+        </p>
+        <div class="cta-buttons fade-in-up">
+          <a
+            href="contact.html"
+            class="btn btn-primary"
+            style="margin-right: 15px"
+            >Start Your Project</a
+          >
+          <a
+            href="tel:9906159004"
+            class="btn"
+            style="
+              background: transparent;
+              border: 2px solid var(--white);
+              color: var(--white);
+            "
+            >Call: 9906159004</a
+          >
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-col">
+            <a
+              href="index.html"
+              class="logo"
+              style="margin-bottom: 15px; color: var(--white)"
+            >
+              TRAMAN <span>Const.</span>
+            </a>
+            <p>
+              Building the infrastructure of tomorrow with the strength of
+              today. Trusted partners in construction since inception.
+            </p>
+          </div>
+          <div class="footer-col">
+            <h4>Quick Links</h4>
+            <ul>
+              <li><a href="index.html">Home</a></li>
+              <li><a href="about.html">About Us</a></li>
+              <li><a href="services.html">Services</a></li>
+              <li><a href="#projects">Projects</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Project Categories</h4>
+            <ul>
+              <li>
+                <a href="#projects" data-filter="roads">Road Infrastructure</a>
+              </li>
+              <li><a href="#projects" data-filter="bridges">Bridges</a></li>
+              <li>
+                <a href="#projects" data-filter="commercial">Commercial</a>
+              </li>
+              <li>
+                <a href="#projects" data-filter="residential">Residential</a>
+              </li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Contact Info</h4>
+            <ul>
+              <li>
+                <i
+                  class="fas fa-map-marker-alt"
+                  style="margin-right: 8px; color: var(--accent-gold)"
+                ></i>
+                Ganote, Ramban, J&K
+              </li>
+              <li>
+                <i
+                  class="fas fa-phone"
+                  style="margin-right: 8px; color: var(--accent-gold)"
+                ></i>
+                9906159004
+              </li>
+              <li>
+                <i
+                  class="fas fa-envelope"
+                  style="margin-right: 8px; color: var(--accent-gold)"
+                ></i>
+                Tramanconstpvtltd@gmail.com
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>&copy; 2023 TRAMAN Construction Pvt. Ltd. All Rights Reserved.</p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Project Detail Modal -->
+    <div id="projectModal" class="modal">
+      <span class="close-modal">&times;</span>
+      <div class="modal-content" id="modalContent">
+        <!-- Modal content will be loaded here by JavaScript -->
+      </div>
+    </div>
+
+    <script>
+      // --- Mobile Menu Toggle ---
+      const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+      const navLinks = document.getElementById("navLinks");
+
+      mobileMenuBtn.addEventListener("click", () => {
+        navLinks.classList.toggle("active");
+        const icon = mobileMenuBtn.querySelector("i");
+        if (navLinks.classList.contains("active")) {
+          icon.classList.remove("fa-bars");
+          icon.classList.add("fa-times");
+        } else {
+          icon.classList.remove("fa-times");
+          icon.classList.add("fa-bars");
+        }
+      });
+
+      // Close mobile menu when a link is clicked
+      document.querySelectorAll(".nav-links a").forEach((link) => {
+        link.addEventListener("click", () => {
+          navLinks.classList.remove("active");
+          mobileMenuBtn.querySelector("i").classList.remove("fa-times");
+          mobileMenuBtn.querySelector("i").classList.add("fa-bars");
+        });
+      });
+
+      // --- Scroll Animations ---
+      const observerOptions = {
+        root: null,
+        rootMargin: "0px",
+        threshold: 0.1,
+      };
+
+      const observer = new IntersectionObserver((entries, observer) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      }, observerOptions);
+
+      const animatedElements = document.querySelectorAll(".fade-in-up");
+      animatedElements.forEach((el) => observer.observe(el));
+
+      // --- Project Filter ---
+      const filterButtons = document.querySelectorAll(".filter-btn");
+      const projectCards = document.querySelectorAll(".project-card");
+
+      filterButtons.forEach((button) => {
+        button.addEventListener("click", () => {
+          // Remove active class from all buttons
+          filterButtons.forEach((btn) => btn.classList.remove("active"));
+          // Add active class to clicked button
+          button.classList.add("active");
+
+          const filterValue = button.getAttribute("data-filter");
+
+          projectCards.forEach((card) => {
+            if (filterValue === "all") {
+              card.style.display = "block";
+              setTimeout(() => {
+                card.style.opacity = "1";
+                card.style.transform = "translateY(0)";
+              }, 100);
+            } else {
+              const cardCategory = card.getAttribute("data-category");
+              if (cardCategory === filterValue) {
+                card.style.display = "block";
+                setTimeout(() => {
+                  card.style.opacity = "1";
+                  card.style.transform = "translateY(0)";
+                }, 100);
+              } else {
+                card.style.opacity = "0";
+                card.style.transform = "translateY(20px)";
+                setTimeout(() => {
+                  card.style.display = "none";
+                }, 300);
+              }
+            }
+          });
+        });
+      });
+
+      // --- Project Modal ---
+      const modal = document.getElementById("projectModal");
+      const closeModal = document.querySelector(".close-modal");
+      const modalContent = document.getElementById("modalContent");
+      const viewProjectButtons = document.querySelectorAll(
+        ".view-project-details"
+      );
+
+      // Project data for modal
+      const projectDetails = {
+        1: {
+          title: "Ramban-Ganote Highway Development",
+          category: "Road Infrastructure",
+          location: "Ramban, Jammu & Kashmir",
+          duration: "January 2022 - December 2022",
+          budget: "₹18 Crores",
+          description:
+            "Construction of a 15km highway connecting remote villages in Ramban district with improved drainage systems and landslide protection measures. This project significantly improved connectivity for 8 villages.",
+          features: [
+            "15km asphalt road",
+            "3 minor bridges",
+            "Advanced drainage system",
+            "Landslide protection walls",
+            "Safety barriers",
+            "Road markings and signage",
+          ],
+          challenges: [
+            "Steep mountainous terrain",
+            "Landslide-prone area",
+            "Limited access for machinery",
+            "Extreme weather conditions",
+          ],
+          solutions: [
+            "Used specialized hill road equipment",
+            "Implemented slope stabilization techniques",
+            "Staged construction approach",
+            "Weather-adapted construction schedule",
+          ],
+        },
+        2: {
+          title: "Jammu Commercial Complex",
+          category: "Commercial Building",
+          location: "Jammu City",
+          duration: "March 2021 - November 2022",
+          budget: "₹25 Crores",
+          description:
+            "Four-story commercial complex with 30 retail spaces, office facilities, and underground parking for 50 vehicles. The complex features modern architectural design and energy-efficient systems.",
+          features: [
+            "G+4 structure",
+            "30 retail shops",
+            "Office spaces",
+            "Underground parking (50 cars)",
+            "Elevators (2)",
+            "Fire safety system",
+            "CCTV surveillance",
+          ],
+          challenges: [
+            "Urban location constraints",
+            "Traffic management during construction",
+            "Utility line adjustments",
+          ],
+          solutions: [
+            "Phased construction approach",
+            "Coordinated with municipal authorities",
+            "Night-time material delivery",
+          ],
+        },
+        // Add more project data as needed
+      };
+
+      // Open modal when view details button is clicked
+      viewProjectButtons.forEach((button) => {
+        button.addEventListener("click", () => {
+          const projectId = button.getAttribute("data-project");
+          const project = projectDetails[projectId] || {
+            title: "Project Details",
+            description:
+              "Detailed information about this project will be available soon.",
+          };
+
+          modalContent.innerHTML = `
+                    <div style="padding: 40px;">
+                        <h2 style="margin-bottom: 10px;">${project.title}</h2>
+                        <div style="display: flex; gap: 20px; margin-bottom: 20px; color: var(--text-light);">
+                            <span><i class="fas fa-tag"></i> ${
+                              project.category || "Construction"
+                            }</span>
+                            <span><i class="fas fa-map-marker-alt"></i> ${
+                              project.location || "Jammu & Kashmir"
+                            }</span>
+                            <span><i class="fas fa-calendar-alt"></i> ${
+                              project.duration || "2022-2023"
+                            }</span>
+                        </div>
+                        
+                        <div style="margin: 30px 0;">
+                            <img src="https://picsum.photos/seed/project${projectId}/800/400" alt="${
+            project.title
+          }" style="width: 100%; border-radius: 8px;">
+                        </div>
+                        
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin: 30px 0;">
+                            <div>
+                                <h3 style="color: var(--primary-green); margin-bottom: 15px;">Project Overview</h3>
+                                <p style="margin-bottom: 20px;">${
+                                  project.description
+                                }</p>
+                                <div style="background: var(--light-bg); padding: 20px; border-radius: 8px; margin-top: 20px;">
+                                    <h4 style="color: var(--primary-green); margin-bottom: 10px;">Key Statistics</h4>
+                                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                                        <div>
+                                            <strong>Budget:</strong><br>
+                                            <span style="color: var(--accent-gold); font-weight: bold;">${
+                                              project.budget || "Not specified"
+                                            }</span>
+                                        </div>
+                                        <div>
+                                            <strong>Duration:</strong><br>
+                                            <span>${
+                                              project.duration ||
+                                              "Not specified"
+                                            }</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <h3 style="color: var(--primary-green); margin-bottom: 15px;">Project Features</h3>
+                                <ul style="list-style: none;">
+                                    ${(
+                                      project.features || [
+                                        "Quality construction",
+                                        "Timely completion",
+                                        "Safety compliance",
+                                      ]
+                                    )
+                                      .map(
+                                        (feature) => `
+                                        <li style="margin-bottom: 10px; padding-left: 25px; position: relative;">
+                                            <span style="position: absolute; left: 0; color: var(--accent-gold);">✓</span>
+                                            ${feature}
+                                        </li>
+                                    `
+                                      )
+                                      .join("")}
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <div style="background: var(--primary-green); color: white; padding: 30px; border-radius: 8px; margin-top: 30px;">
+                            <h3 style="color: white; margin-bottom: 20px;">Project Success Factors</h3>
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                                <div>
+                                    <h4 style="color: var(--accent-gold); margin-bottom: 10px;">Challenges Overcome</h4>
+                                    <ul style="list-style: none;">
+                                        ${(
+                                          project.challenges || [
+                                            "Mountainous terrain",
+                                            "Weather conditions",
+                                            "Logistical issues",
+                                          ]
+                                        )
+                                          .map(
+                                            (challenge) => `
+                                            <li style="margin-bottom: 8px;">• ${challenge}</li>
+                                        `
+                                          )
+                                          .join("")}
+                                    </ul>
+                                </div>
+                                <div>
+                                    <h4 style="color: var(--accent-gold); margin-bottom: 10px;">Our Solutions</h4>
+                                    <ul style="list-style: none;">
+                                        ${(
+                                          project.solutions || [
+                                            "Expert planning",
+                                            "Skilled workforce",
+                                            "Advanced equipment",
+                                          ]
+                                        )
+                                          .map(
+                                            (solution) => `
+                                            <li style="margin-bottom: 8px;">• ${solution}</li>
+                                        `
+                                          )
+                                          .join("")}
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+
+          modal.style.display = "block";
+          document.body.style.overflow = "hidden";
+        });
+      });
+
+      // Close modal
+      closeModal.addEventListener("click", () => {
+        modal.style.display = "none";
+        document.body.style.overflow = "auto";
+      });
+
+      // Close modal when clicking outside
+      window.addEventListener("click", (event) => {
+        if (event.target === modal) {
+          modal.style.display = "none";
+          document.body.style.overflow = "auto";
+        }
+      });
+
+      // --- Navbar Scroll Effect ---
+      window.addEventListener("scroll", () => {
+        const header = document.querySelector("header");
+        if (window.scrollY > 50) {
+          header.style.boxShadow = "0 2px 15px rgba(0,0,0,0.2)";
+        } else {
+          header.style.boxShadow = "0 2px 10px rgba(0,0,0,0.1)";
+        }
+      });
+    </script>
+  </body>
+</html>

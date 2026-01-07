@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>About Us | TRAMAN Construction Pvt. Ltd.</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Roboto:wght@300;400;500;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Font Awesome for Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+
+    <style>
+      /* --- CSS VARIABLES & RESET --- */
+      :root {
+        --primary-green: #1b4d3e; /* Deep Green - Trust & Stability */
+        --secondary-green: #143d31;
+        --accent-gold: #d4af37; /* Gold/Yellow - Premium & Construction Safety */
+        --accent-yellow: #f5a623;
+        --text-dark: #222222;
+        --text-light: #555555;
+        --white: #ffffff;
+        --light-bg: #f4f4f4;
+        --transition: all 0.3s ease;
+        --shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: "Roboto", sans-serif;
+        color: var(--text-dark);
+        line-height: 1.6;
+        overflow-x: hidden;
+        background-color: var(--light-bg);
+      }
+
+      h1,
+      h2,
+      h3,
+      h4,
+      h5,
+      h6 {
+        font-family: "Montserrat", sans-serif;
+        font-weight: 700;
+        margin-bottom: 1rem;
+        color: var(--primary-green);
+      }
+
+      a {
+        text-decoration: none;
+        color: inherit;
+        transition: var(--transition);
+      }
+
+      ul {
+        list-style: none;
+      }
+
+      img {
+        max-width: 100%;
+        display: block;
+      }
+
+      /* --- UTILITIES --- */
+      .container {
+        width: 90%;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 15px;
+      }
+
+      .section-padding {
+        padding: 80px 0;
+      }
+
+      .text-center {
+        text-align: center;
+      }
+
+      .section-title {
+        margin-bottom: 50px;
+        position: relative;
+        display: inline-block;
+      }
+
+      .section-title::after {
+        content: "";
+        display: block;
+        width: 60px;
+        height: 4px;
+        background-color: var(--accent-gold);
+        margin: 10px auto 0;
+      }
+
+      .btn {
+        display: inline-block;
+        padding: 12px 30px;
+        font-family: "Montserrat", sans-serif;
+        font-weight: 600;
+        text-transform: uppercase;
+        border-radius: 4px;
+        cursor: pointer;
+        border: none;
+        transition: var(--transition);
+      }
+
+      .btn-primary {
+        background-color: var(--accent-gold);
+        color: var(--white);
+      }
+
+      .btn-primary:hover {
+        background-color: #b5922b;
+        transform: translateY(-2px);
+      }
+
+      /* --- HEADER & NAVIGATION --- */
+      header {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        background-color: var(--white);
+        z-index: 1000;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      }
+
+      .top-bar {
+        background-color: var(--primary-green);
+        color: var(--white);
+        padding: 8px 0;
+        font-size: 0.85rem;
+      }
+
+      .top-bar .container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .top-contact span {
+        margin-right: 20px;
+      }
+
+      .navbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 15px 0;
+      }
+
+      .logo {
+        font-size: 1.8rem;
+        font-weight: 800;
+        color: var(--primary-green);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .logo span {
+        color: var(--accent-gold);
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 30px;
+      }
+
+      .nav-links a {
+        font-weight: 600;
+        color: var(--text-dark);
+        position: relative;
+      }
+
+      .nav-links a::after {
+        content: "";
+        position: absolute;
+        width: 0;
+        height: 2px;
+        bottom: -5px;
+        left: 0;
+        background-color: var(--accent-gold);
+        transition: var(--transition);
+      }
+
+      .nav-links a:hover::after,
+      .nav-links a.active::after {
+        width: 100%;
+      }
+
+      .mobile-menu-btn {
+        display: none;
+        font-size: 1.5rem;
+        cursor: pointer;
+        color: var(--primary-green);
+      }
+
+      /* --- ABOUT HERO --- */
+      .about-hero {
+        height: 60vh;
+        background: linear-gradient(
+            rgba(27, 77, 62, 0.85),
+            rgba(27, 77, 62, 0.9)
+          ),
+          url("https://picsum.photos/seed/constructionabout/1920/1080")
+            no-repeat center center/cover;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        color: var(--white);
+        margin-top: 120px;
+        margin-bottom: 50px;
+      }
+
+      .about-hero-content h1 {
+        font-size: 3.5rem;
+        margin-bottom: 20px;
+        color: var(--white);
+        text-transform: uppercase;
+        letter-spacing: 2px;
+      }
+
+      /* --- MAIN ABOUT SECTION --- */
+      .about-story {
+        background-color: var(--white);
+        padding: 60px 0;
+        border-radius: 10px;
+        box-shadow: var(--shadow);
+      }
+
+      .about-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 50px;
+        align-items: center;
+      }
+
+      .about-img {
+        position: relative;
+      }
+
+      .about-img img {
+        border-radius: 8px;
+        box-shadow: var(--shadow);
+      }
+
+      .about-img::before {
+        content: "";
+        position: absolute;
+        top: -20px;
+        left: -20px;
+        width: 100px;
+        height: 100px;
+        border-top: 5px solid var(--accent-gold);
+        border-left: 5px solid var(--accent-gold);
+        z-index: -1;
+      }
+
+      /* --- MISSION VISION SECTION --- */
+      .mission-vision {
+        padding: 80px 0;
+      }
+
+      .mv-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 40px;
+        margin-top: 40px;
+      }
+
+      .mv-card {
+        background: var(--white);
+        padding: 40px;
+        border-radius: 8px;
+        box-shadow: var(--shadow);
+        text-align: center;
+        border-top: 4px solid var(--accent-gold);
+        transition: var(--transition);
+      }
+
+      .mv-card:hover {
+        transform: translateY(-10px);
+      }
+
+      .mv-card i {
+        font-size: 3rem;
+        color: var(--primary-green);
+        margin-bottom: 20px;
+      }
+
+      /* --- OUR VALUES --- */
+      .values-section {
+        background-color: var(--primary-green);
+        color: var(--white);
+        padding: 80px 0;
+      }
+
+      .values-section h2 {
+        color: var(--white);
+      }
+
+      .values-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 30px;
+        margin-top: 40px;
+      }
+
+      .value-card {
+        background: rgba(255, 255, 255, 0.1);
+        padding: 30px;
+        border-radius: 8px;
+        text-align: center;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+      }
+
+      .value-card i {
+        font-size: 2.5rem;
+        color: var(--accent-gold);
+        margin-bottom: 20px;
+      }
+
+      .value-card h3 {
+        color: var(--white);
+        margin-bottom: 15px;
+      }
+
+      /* --- LEADERSHIP TEAM --- */
+      .team-section {
+        padding: 80px 0;
+      }
+
+      .team-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 30px;
+        margin-top: 40px;
+      }
+
+      .team-card {
+        background: var(--white);
+        border-radius: 8px;
+        overflow: hidden;
+        box-shadow: var(--shadow);
+        transition: var(--transition);
+      }
+
+      .team-card:hover {
+        transform: translateY(-10px);
+      }
+
+      .team-img {
+        height: 250px;
+        overflow: hidden;
+      }
+
+      .team-img img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.5s ease;
+      }
+
+      .team-card:hover .team-img img {
+        transform: scale(1.1);
+      }
+
+      .team-info {
+        padding: 25px;
+        text-align: center;
+      }
+
+      .team-info h4 {
+        margin-bottom: 5px;
+      }
+
+      .team-info span {
+        color: var(--text-light);
+        font-size: 0.9rem;
+        display: block;
+        margin-bottom: 15px;
+      }
+
+      /* --- COMPANY MILESTONES --- */
+      .milestones-section {
+        background-color: var(--light-bg);
+        padding: 80px 0;
+      }
+
+      .milestone-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 30px;
+        margin-top: 40px;
+      }
+
+      .milestone-box {
+        text-align: center;
+        padding: 30px;
+        background: var(--white);
+        border-radius: 8px;
+        box-shadow: var(--shadow);
+      }
+
+      .milestone-box i {
+        font-size: 2.5rem;
+        color: var(--accent-gold);
+        margin-bottom: 15px;
+      }
+
+      .milestone-box h3 {
+        font-size: 2.5rem;
+        color: var(--primary-green);
+        margin-bottom: 10px;
+      }
+
+      /* --- CONTACT CTA --- */
+      .contact-cta {
+        padding: 80px 0;
+        background: linear-gradient(
+            rgba(27, 77, 62, 0.9),
+            rgba(27, 77, 62, 0.9)
+          ),
+          url("https://picsum.photos/seed/constructioncontact/1920/600")
+            no-repeat center center/cover;
+        color: var(--white);
+        text-align: center;
+      }
+
+      .contact-cta h2 {
+        color: var(--white);
+        margin-bottom: 20px;
+      }
+
+      /* --- FOOTER --- */
+      footer {
+        background-color: #111;
+        color: #aaa;
+        padding: 60px 0 20px;
+      }
+
+      .footer-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 40px;
+        margin-bottom: 40px;
+        padding-bottom: 40px;
+        border-bottom: 1px solid #333;
+      }
+
+      .footer-col h4 {
+        color: var(--white);
+        margin-bottom: 20px;
+      }
+
+      .footer-col ul li {
+        margin-bottom: 10px;
+      }
+
+      .footer-col ul li a:hover {
+        color: var(--accent-gold);
+      }
+
+      .footer-bottom {
+        text-align: center;
+        font-size: 0.9rem;
+      }
+
+      /* --- ANIMATION CLASSES --- */
+      .fade-in-up {
+        opacity: 0;
+        transform: translateY(30px);
+        transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+      }
+
+      .fade-in-up.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* --- RESPONSIVE --- */
+      @media (max-width: 992px) {
+        .about-hero-content h1 {
+          font-size: 2.5rem;
+        }
+        .about-grid {
+          grid-template-columns: 1fr;
+        }
+        .mv-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .mobile-menu-btn {
+          display: block;
+        }
+        .nav-links {
+          position: absolute;
+          top: 100%;
+          left: 0;
+          width: 100%;
+          background-color: var(--white);
+          flex-direction: column;
+          align-items: center;
+          padding: 20px 0;
+          box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+          display: none;
+        }
+        .nav-links.active {
+          display: flex;
+        }
+        .top-bar .container {
+          flex-direction: column;
+          gap: 5px;
+        }
+        .about-hero {
+          margin-top: 150px;
+          height: 50vh;
+        }
+        .about-hero-content h1 {
+          font-size: 2rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Top Bar -->
+    <header>
+      <div class="top-bar">
+        <div class="container">
+          <div class="top-contact">
+            <span><i class="fas fa-phone-alt"></i> 9906159004</span>
+            <span
+              ><i class="fas fa-envelope"></i> Tramanconstpvtltd@gmail.com</span
+            >
+          </div>
+          <div class="top-social">
+            <span>Ganote, Ramban, J&K</span>
+          </div>
+        </div>
+      </div>
+
+      <nav class="container navbar">
+        <a href="index.html" class="logo">
+          <i class="fas fa-city"></i> TRAMAN <span>Const.</span>
+        </a>
+        <div class="mobile-menu-btn" id="mobileMenuBtn">
+          <i class="fas fa-bars"></i>
+        </div>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="#about" class="active">About Us</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <!-- About Hero Section -->
+    <section class="about-hero">
+      <div class="container about-hero-content">
+        <h1>About TRAMAN Construction</h1>
+        <p>Building the Foundation of Progress Since Our Inception</p>
+      </div>
+    </section>
+
+    <!-- Our Story Section -->
+    <section id="about" class="section-padding about-story">
+      <div class="container">
+        <div class="about-grid">
+          <div class="about-text fade-in-up">
+            <h2>Our Journey</h2>
+            <p>
+              Established with a vision to transform the infrastructure
+              landscape of Jammu & Kashmir,
+              <strong>TRAMAN Construction Pvt. Ltd.</strong> has grown from a
+              modest local contractor to one of the region's most trusted
+              construction companies. Founded by visionary entrepreneurs Anchal
+              Singh and Sawan Singh, our journey began with a single project in
+              Ganote, Ramban, and has since expanded across the Chenab Valley
+              region.
+            </p>
+            <br />
+            <p>
+              Our name, TRAMAN, embodies our core principles:
+              <strong>Trust, Reliability, and Manpower Excellence</strong>. Over
+              the years, we've built not just structures, but lasting
+              relationships with clients, communities, and government bodies.
+            </p>
+            <br />
+            <p>
+              Specializing in challenging terrains of the Himalayas, we've
+              developed unique expertise in hill road construction, bridge
+              engineering, and sustainable building practices that withstand
+              extreme weather conditions.
+            </p>
+          </div>
+          <div class="about-img fade-in-up">
+            <img
+              src="https://picsum.photos/seed/constructionhistory/600/500"
+              alt="TRAMAN Construction History"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Mission & Vision Section -->
+    <section class="mission-vision">
+      <div class="container">
+        <div class="text-center section-title fade-in-up">
+          <h2>Our Mission & Vision</h2>
+        </div>
+        <div class="mv-grid">
+          <div class="mv-card fade-in-up">
+            <i class="fas fa-bullseye"></i>
+            <h3>Our Mission</h3>
+            <p>
+              To deliver exceptional construction solutions that exceed client
+              expectations while maintaining the highest standards of safety,
+              quality, and environmental responsibility. We aim to connect
+              remote regions through robust infrastructure while creating
+              sustainable value for all stakeholders.
+            </p>
+          </div>
+          <div class="mv-card fade-in-up">
+            <i class="fas fa-eye"></i>
+            <h3>Our Vision</h3>
+            <p>
+              To become the leading infrastructure development partner in
+              Northern India, recognized for innovation in challenging terrains,
+              and to play a pivotal role in the economic development of Jammu &
+              Kashmir by building world-class roads, bridges, and community
+              facilities.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Our Values Section -->
+    <section class="values-section">
+      <div class="container">
+        <div class="text-center section-title fade-in-up">
+          <h2>Our Core Values</h2>
+        </div>
+        <div class="values-grid">
+          <div class="value-card fade-in-up">
+            <i class="fas fa-shield-alt"></i>
+            <h3>Integrity</h3>
+            <p>
+              We conduct business with honesty, transparency, and ethical
+              practices in every project we undertake.
+            </p>
+          </div>
+          <div class="value-card fade-in-up">
+            <i class="fas fa-award"></i>
+            <h3>Excellence</h3>
+            <p>
+              We strive for superior quality in materials, workmanship, and
+              project execution beyond industry standards.
+            </p>
+          </div>
+          <div class="value-card fade-in-up">
+            <i class="fas fa-users"></i>
+            <h3>Safety First</h3>
+            <p>
+              Protecting our workforce, clients, and the public is our
+              non-negotiable priority on every site.
+            </p>
+          </div>
+          <div class="value-card fade-in-up">
+            <i class="fas fa-handshake"></i>
+            <h3>Commitment</h3>
+            <p>
+              We honor our promises, meet deadlines, and stand behind our work
+              with comprehensive warranties.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Leadership Team -->
+    <section class="team-section">
+      <div class="container">
+        <div class="text-center section-title fade-in-up">
+          <h2>Our Leadership</h2>
+          <p>The driving force behind our success</p>
+        </div>
+        <div class="team-grid">
+          <div class="team-card fade-in-up">
+            <div class="team-img">
+              <img
+                src="https://picsum.photos/seed/director1/400/300"
+                alt="Anchal Singh"
+              />
+            </div>
+            <div class="team-info">
+              <h4>Anchal Singh</h4>
+              <span>Founder & Director</span>
+              <p>
+                With over 15 years in civil engineering, Anchal brings technical
+                expertise and visionary leadership to every project.
+              </p>
+            </div>
+          </div>
+          <div class="team-card fade-in-up">
+            <div class="team-img">
+              <img
+                src="https://picsum.photos/seed/director2/400/300"
+                alt="Sawan Singh"
+              />
+            </div>
+            <div class="team-info">
+              <h4>Sawan Singh</h4>
+              <span>Co-Founder & Director</span>
+              <p>
+                Sawan specializes in project management and client relations,
+                ensuring seamless execution from concept to completion.
+              </p>
+            </div>
+          </div>
+          <div class="team-card fade-in-up">
+            <div class="team-img">
+              <img
+                src="https://picsum.photos/seed/engineer/400/300"
+                alt="Engineering Team"
+              />
+            </div>
+            <div class="team-info">
+              <h4>Engineering Team</h4>
+              <span>Technical Experts</span>
+              <p>
+                Our team of certified engineers, architects, and site
+                supervisors bring specialized skills to tackle complex
+                challenges.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Milestones -->
+    <section class="milestones-section">
+      <div class="container">
+        <div class="text-center section-title fade-in-up">
+          <h2>Our Achievements</h2>
+        </div>
+        <div class="milestone-grid">
+          <div class="milestone-box fade-in-up">
+            <i class="fas fa-road"></i>
+            <h3>150+</h3>
+            <p>Kilometers of Roads Built</p>
+          </div>
+          <div class="milestone-box fade-in-up">
+            <i class="fas fa-building"></i>
+            <h3>40+</h3>
+            <p>Completed Projects</p>
+          </div>
+          <div class="milestone-box fade-in-up">
+            <i class="fas fa-user-hard-hat"></i>
+            <h3>200+</h3>
+            <p>Skilled Professionals</p>
+          </div>
+          <div class="milestone-box fade-in-up">
+            <i class="fas fa-calendar-check"></i>
+            <h3>10+</h3>
+            <p>Years of Experience</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact CTA -->
+    <section class="contact-cta">
+      <div class="container">
+        <h2 class="fade-in-up">Partner With Us</h2>
+        <p
+          class="fade-in-up"
+          style="max-width: 700px; margin: 0 auto 30px; font-size: 1.1rem"
+        >
+          Join us in building a stronger, better-connected Jammu & Kashmir.
+          Whether you're planning a residential complex, road project, or
+          commercial development, our team is ready to bring your vision to
+          life.
+        </p>
+        <a href="contact.html" class="btn btn-primary fade-in-up"
+          >Start Your Project</a
+        >
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-col">
+            <a
+              href="index.html"
+              class="logo"
+              style="margin-bottom: 15px; color: var(--white)"
+            >
+              TRAMAN <span>Const.</span>
+            </a>
+            <p>
+              Building the infrastructure of tomorrow with the strength of
+              today. Trusted partners in construction since inception.
+            </p>
+          </div>
+          <div class="footer-col">
+            <h4>Quick Links</h4>
+            <ul>
+              <li><a href="index.html">Home</a></li>
+              <li><a href="#about">About Us</a></li>
+              <li><a href="services.html">Services</a></li>
+              <li><a href="projects.html">Projects</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Contact Info</h4>
+            <ul>
+              <li>
+                <i
+                  class="fas fa-map-marker-alt"
+                  style="margin-right: 8px; color: var(--accent-gold)"
+                ></i>
+                Ganote, Ramban, J&K
+              </li>
+              <li>
+                <i
+                  class="fas fa-phone"
+                  style="margin-right: 8px; color: var(--accent-gold)"
+                ></i>
+                9906159004
+              </li>
+              <li>
+                <i
+                  class="fas fa-envelope"
+                  style="margin-right: 8px; color: var(--accent-gold)"
+                ></i>
+                Tramanconstpvtltd@gmail.com
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>&copy; 2023 TRAMAN Construction Pvt. Ltd. All Rights Reserved.</p>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // --- Mobile Menu Toggle ---
+      const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+      const navLinks = document.getElementById("navLinks");
+
+      mobileMenuBtn.addEventListener("click", () => {
+        navLinks.classList.toggle("active");
+        const icon = mobileMenuBtn.querySelector("i");
+        if (navLinks.classList.contains("active")) {
+          icon.classList.remove("fa-bars");
+          icon.classList.add("fa-times");
+        } else {
+          icon.classList.remove("fa-times");
+          icon.classList.add("fa-bars");
+        }
+      });
+
+      // Close mobile menu when a link is clicked
+      document.querySelectorAll(".nav-links a").forEach((link) => {
+        link.addEventListener("click", () => {
+          navLinks.classList.remove("active");
+          mobileMenuBtn.querySelector("i").classList.remove("fa-times");
+          mobileMenuBtn.querySelector("i").classList.add("fa-bars");
+        });
+      });
+
+      // --- Scroll Animations ---
+      const observerOptions = {
+        root: null,
+        rootMargin: "0px",
+        threshold: 0.1,
+      };
+
+      const observer = new IntersectionObserver((entries, observer) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      }, observerOptions);
+
+      const animatedElements = document.querySelectorAll(".fade-in-up");
+      animatedElements.forEach((el) => observer.observe(el));
+
+      // --- Navbar Scroll Effect ---
+      window.addEventListener("scroll", () => {
+        const header = document.querySelector("header");
+        if (window.scrollY > 50) {
+          header.style.boxShadow = "0 2px 15px rgba(0,0,0,0.2)";
+        } else {
+          header.style.boxShadow = "0 2px 10px rgba(0,0,0,0.1)";
+        }
+      });
+    </script>
+  </body>
+</html>

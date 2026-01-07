@@ -1,0 +1,1465 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contact Us | TRAMAN Construction Pvt. Ltd.</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Roboto:wght@300;400;500;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Font Awesome for Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+
+    <style>
+      /* --- CSS VARIABLES & RESET --- */
+      :root {
+        --primary-green: #1b4d3e; /* Deep Green - Trust & Stability */
+        --secondary-green: #143d31;
+        --accent-gold: #d4af37; /* Gold/Yellow - Premium & Construction Safety */
+        --accent-yellow: #f5a623;
+        --text-dark: #222222;
+        --text-light: #555555;
+        --white: #ffffff;
+        --light-bg: #f4f4f4;
+        --medium-bg: #e8f5f0;
+        --transition: all 0.3s ease;
+        --shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        --shadow-hover: 0 10px 25px rgba(0, 0, 0, 0.15);
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: "Roboto", sans-serif;
+        color: var(--text-dark);
+        line-height: 1.6;
+        overflow-x: hidden;
+      }
+
+      h1,
+      h2,
+      h3,
+      h4,
+      h5,
+      h6 {
+        font-family: "Montserrat", sans-serif;
+        font-weight: 700;
+        margin-bottom: 1rem;
+        color: var(--primary-green);
+      }
+
+      a {
+        text-decoration: none;
+        color: inherit;
+        transition: var(--transition);
+      }
+
+      ul {
+        list-style: none;
+      }
+
+      img {
+        max-width: 100%;
+        display: block;
+      }
+
+      /* --- UTILITIES --- */
+      .container {
+        width: 90%;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 15px;
+      }
+
+      .section-padding {
+        padding: 80px 0;
+      }
+
+      .text-center {
+        text-align: center;
+      }
+
+      .section-title {
+        margin-bottom: 50px;
+        position: relative;
+        display: inline-block;
+      }
+
+      .section-title::after {
+        content: "";
+        display: block;
+        width: 60px;
+        height: 4px;
+        background-color: var(--accent-gold);
+        margin: 10px auto 0;
+      }
+
+      .btn {
+        display: inline-block;
+        padding: 12px 30px;
+        font-family: "Montserrat", sans-serif;
+        font-weight: 600;
+        text-transform: uppercase;
+        border-radius: 4px;
+        cursor: pointer;
+        border: none;
+        transition: var(--transition);
+      }
+
+      .btn-primary {
+        background-color: var(--accent-gold);
+        color: var(--white);
+      }
+
+      .btn-primary:hover {
+        background-color: #b5922b;
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-hover);
+      }
+
+      .btn-full {
+        width: 100%;
+        padding: 15px;
+        font-size: 1.1rem;
+      }
+
+      /* --- HEADER & NAVIGATION --- */
+      header {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        background-color: var(--white);
+        z-index: 1000;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      }
+
+      .top-bar {
+        background-color: var(--primary-green);
+        color: var(--white);
+        padding: 8px 0;
+        font-size: 0.85rem;
+      }
+
+      .top-bar .container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .top-contact span {
+        margin-right: 20px;
+      }
+
+      .navbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 15px 0;
+      }
+
+      .logo {
+        font-size: 1.8rem;
+        font-weight: 800;
+        color: var(--primary-green);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .logo span {
+        color: var(--accent-gold);
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 30px;
+      }
+
+      .nav-links a {
+        font-weight: 600;
+        color: var(--text-dark);
+        position: relative;
+      }
+
+      .nav-links a::after {
+        content: "";
+        position: absolute;
+        width: 0;
+        height: 2px;
+        bottom: -5px;
+        left: 0;
+        background-color: var(--accent-gold);
+        transition: var(--transition);
+      }
+
+      .nav-links a:hover::after,
+      .nav-links a.active::after {
+        width: 100%;
+      }
+
+      .mobile-menu-btn {
+        display: none;
+        font-size: 1.5rem;
+        cursor: pointer;
+        color: var(--primary-green);
+      }
+
+      /* --- CONTACT HERO --- */
+      .contact-hero {
+        height: 50vh;
+        background: linear-gradient(
+            rgba(27, 77, 62, 0.85),
+            rgba(27, 77, 62, 0.9)
+          ),
+          url("https://picsum.photos/seed/contacthero/1920/1080") no-repeat
+            center center/cover;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        color: var(--white);
+        margin-top: 120px;
+        margin-bottom: 50px;
+      }
+
+      .contact-hero-content h1 {
+        font-size: 3.5rem;
+        margin-bottom: 20px;
+        color: var(--white);
+        text-transform: uppercase;
+        letter-spacing: 2px;
+      }
+
+      .contact-hero-content p {
+        font-size: 1.2rem;
+        max-width: 800px;
+        margin: 0 auto 30px;
+      }
+
+      /* --- CONTACT MAIN SECTION --- */
+      .contact-main {
+        padding: 80px 0;
+      }
+
+      .contact-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 50px;
+      }
+
+      /* --- CONTACT INFO SECTION --- */
+      .contact-info-section {
+        background-color: var(--light-bg);
+        padding: 40px;
+        border-radius: 10px;
+        box-shadow: var(--shadow);
+      }
+
+      .contact-info-section h2 {
+        margin-bottom: 30px;
+        position: relative;
+        padding-bottom: 15px;
+      }
+
+      .contact-info-section h2::after {
+        content: "";
+        position: absolute;
+        width: 50px;
+        height: 3px;
+        background-color: var(--accent-gold);
+        bottom: 0;
+        left: 0;
+      }
+
+      .contact-method {
+        display: flex;
+        align-items: flex-start;
+        margin-bottom: 30px;
+        padding-bottom: 20px;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+      }
+
+      .contact-method:last-child {
+        border-bottom: none;
+        margin-bottom: 0;
+      }
+
+      .contact-icon {
+        width: 60px;
+        height: 60px;
+        background-color: var(--primary-green);
+        color: var(--white);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+        margin-right: 20px;
+        flex-shrink: 0;
+      }
+
+      .contact-details h4 {
+        margin-bottom: 5px;
+        color: var(--primary-green);
+      }
+
+      .contact-details p {
+        color: var(--text-light);
+        margin-bottom: 5px;
+      }
+
+      .contact-link {
+        color: var(--accent-gold);
+        font-weight: 600;
+        display: inline-block;
+        margin-top: 5px;
+      }
+
+      .contact-link:hover {
+        color: var(--primary-green);
+      }
+
+      .business-hours {
+        margin-top: 40px;
+        padding-top: 20px;
+        border-top: 1px solid rgba(0, 0, 0, 0.1);
+      }
+
+      .hours-list li {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 10px;
+        padding: 8px 0;
+      }
+
+      .hours-list li span:first-child {
+        font-weight: 600;
+        color: var(--primary-green);
+      }
+
+      /* --- CONTACT FORM --- */
+      .contact-form-section {
+        background-color: var(--white);
+        padding: 40px;
+        border-radius: 10px;
+        box-shadow: var(--shadow);
+      }
+
+      .contact-form-section h2 {
+        margin-bottom: 30px;
+        position: relative;
+        padding-bottom: 15px;
+      }
+
+      .contact-form-section h2::after {
+        content: "";
+        position: absolute;
+        width: 50px;
+        height: 3px;
+        background-color: var(--accent-gold);
+        bottom: 0;
+        left: 0;
+      }
+
+      .form-group {
+        margin-bottom: 25px;
+      }
+
+      .form-label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: 600;
+        color: var(--primary-green);
+      }
+
+      .form-control {
+        width: 100%;
+        padding: 12px 15px;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+        font-family: "Roboto", sans-serif;
+        font-size: 1rem;
+        transition: var(--transition);
+      }
+
+      .form-control:focus {
+        outline: none;
+        border-color: var(--accent-gold);
+        box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.2);
+      }
+
+      textarea.form-control {
+        min-height: 150px;
+        resize: vertical;
+      }
+
+      .form-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+      }
+
+      .checkbox-group {
+        display: flex;
+        align-items: center;
+        margin-bottom: 20px;
+      }
+
+      .checkbox-group input {
+        margin-right: 10px;
+      }
+
+      /* --- QUICK CONTACT CARDS --- */
+      .quick-contact-section {
+        padding: 80px 0;
+        background-color: var(--medium-bg);
+      }
+
+      .quick-contact-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 30px;
+      }
+
+      .quick-contact-card {
+        background: var(--white);
+        padding: 40px 30px;
+        border-radius: 8px;
+        text-align: center;
+        box-shadow: var(--shadow);
+        transition: var(--transition);
+        border-top: 4px solid var(--accent-gold);
+      }
+
+      .quick-contact-card:hover {
+        transform: translateY(-10px);
+        box-shadow: var(--shadow-hover);
+      }
+
+      .quick-contact-icon {
+        width: 70px;
+        height: 70px;
+        background-color: var(--primary-green);
+        color: var(--white);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.8rem;
+        margin: 0 auto 20px;
+      }
+
+      .quick-contact-card h3 {
+        margin-bottom: 15px;
+        color: var(--primary-green);
+      }
+
+      /* --- MAP SECTION --- */
+      .map-section {
+        padding: 80px 0;
+      }
+
+      .map-container {
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: var(--shadow);
+        height: 500px;
+      }
+
+      .map-container iframe {
+        width: 100%;
+        height: 100%;
+        border: none;
+      }
+
+      /* --- FAQ SECTION --- */
+      .faq-section {
+        padding: 80px 0;
+        background-color: var(--light-bg);
+      }
+
+      .faq-grid {
+        max-width: 800px;
+        margin: 0 auto;
+      }
+
+      .faq-item {
+        background: var(--white);
+        margin-bottom: 15px;
+        border-radius: 8px;
+        overflow: hidden;
+        box-shadow: var(--shadow);
+      }
+
+      .faq-question {
+        padding: 20px 30px;
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-weight: 600;
+        color: var(--primary-green);
+        transition: var(--transition);
+      }
+
+      .faq-question:hover {
+        background-color: rgba(27, 77, 62, 0.05);
+      }
+
+      .faq-question.active {
+        background-color: var(--primary-green);
+        color: var(--white);
+      }
+
+      .faq-icon {
+        transition: var(--transition);
+      }
+
+      .faq-question.active .faq-icon {
+        transform: rotate(45deg);
+      }
+
+      .faq-answer {
+        padding: 0 30px;
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.3s ease, padding 0.3s ease;
+      }
+
+      .faq-answer.active {
+        padding: 20px 30px;
+        max-height: 500px;
+      }
+
+      /* --- CTA SECTION --- */
+      .cta-section {
+        padding: 80px 0;
+        background: linear-gradient(
+            rgba(27, 77, 62, 0.9),
+            rgba(27, 77, 62, 0.9)
+          ),
+          url("https://picsum.photos/seed/contactcta/1920/600") no-repeat center
+            center/cover;
+        color: var(--white);
+        text-align: center;
+      }
+
+      .cta-section h2 {
+        color: var(--white);
+        margin-bottom: 20px;
+      }
+
+      .cta-section p {
+        max-width: 700px;
+        margin: 0 auto 30px;
+        font-size: 1.1rem;
+      }
+
+      /* --- FOOTER --- */
+      footer {
+        background-color: #111;
+        color: #aaa;
+        padding: 60px 0 20px;
+      }
+
+      .footer-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 40px;
+        margin-bottom: 40px;
+        padding-bottom: 40px;
+        border-bottom: 1px solid #333;
+      }
+
+      .footer-col h4 {
+        color: var(--white);
+        margin-bottom: 20px;
+      }
+
+      .footer-col ul li {
+        margin-bottom: 10px;
+      }
+
+      .footer-col ul li a:hover {
+        color: var(--accent-gold);
+      }
+
+      .social-links {
+        display: flex;
+        gap: 15px;
+        margin-top: 20px;
+      }
+
+      .social-links a {
+        width: 40px;
+        height: 40px;
+        background-color: #333;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--white);
+        transition: var(--transition);
+      }
+
+      .social-links a:hover {
+        background-color: var(--accent-gold);
+        transform: translateY(-3px);
+      }
+
+      .footer-bottom {
+        text-align: center;
+        font-size: 0.9rem;
+      }
+
+      /* --- ANIMATION CLASSES --- */
+      .fade-in-up {
+        opacity: 0;
+        transform: translateY(30px);
+        transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+      }
+
+      .fade-in-up.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* --- FORM STATES --- */
+      .form-message {
+        padding: 15px;
+        border-radius: 4px;
+        margin-bottom: 20px;
+        display: none;
+      }
+
+      .form-message.success {
+        background-color: #d4edda;
+        color: #155724;
+        border: 1px solid #c3e6cb;
+        display: block;
+      }
+
+      .form-message.error {
+        background-color: #f8d7da;
+        color: #721c24;
+        border: 1px solid #f5c6cb;
+        display: block;
+      }
+
+      .form-loading {
+        display: none;
+        text-align: center;
+        margin: 20px 0;
+      }
+
+      /* --- RESPONSIVE --- */
+      @media (max-width: 992px) {
+        .contact-hero-content h1 {
+          font-size: 2.5rem;
+        }
+        .contact-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .mobile-menu-btn {
+          display: block;
+        }
+        .nav-links {
+          position: absolute;
+          top: 100%;
+          left: 0;
+          width: 100%;
+          background-color: var(--white);
+          flex-direction: column;
+          align-items: center;
+          padding: 20px 0;
+          box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+          display: none;
+        }
+        .nav-links.active {
+          display: flex;
+        }
+        .top-bar .container {
+          flex-direction: column;
+          gap: 5px;
+        }
+        .contact-hero {
+          margin-top: 150px;
+          height: 40vh;
+        }
+        .contact-hero-content h1 {
+          font-size: 2rem;
+        }
+        .form-row {
+          grid-template-columns: 1fr;
+        }
+        .contact-info-section,
+        .contact-form-section {
+          padding: 30px 20px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Top Bar -->
+    <header>
+      <div class="top-bar">
+        <div class="container">
+          <div class="top-contact">
+            <span><i class="fas fa-phone-alt"></i> 9906159004</span>
+            <span
+              ><i class="fas fa-envelope"></i> Tramanconstpvtltd@gmail.com</span
+            >
+          </div>
+          <div class="top-social">
+            <span>Ganote, Ramban, J&K</span>
+          </div>
+        </div>
+      </div>
+
+      <nav class="container navbar">
+        <a href="index.html" class="logo">
+          <i class="fas fa-city"></i> TRAMAN <span>Const.</span>
+        </a>
+        <div class="mobile-menu-btn" id="mobileMenuBtn">
+          <i class="fas fa-bars"></i>
+        </div>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="#contact" class="active">Contact Us</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <!-- Contact Hero Section -->
+    <section class="contact-hero">
+      <div class="container contact-hero-content">
+        <h1>Get in Touch With Us</h1>
+        <p>
+          Ready to start your construction project? Contact TRAMAN Construction
+          for expert consultation, quotes, and partnership opportunities.
+        </p>
+      </div>
+    </section>
+
+    <!-- Contact Main Section -->
+    <section id="contact" class="contact-main">
+      <div class="container">
+        <div class="contact-grid">
+          <!-- Contact Information -->
+          <div class="contact-info-section fade-in-up">
+            <h2>Contact Information</h2>
+
+            <div class="contact-method">
+              <div class="contact-icon">
+                <i class="fas fa-map-marker-alt"></i>
+              </div>
+              <div class="contact-details">
+                <h4>Office Address</h4>
+                <p>TRAMAN Construction Pvt. Ltd.</p>
+                <p>Ganote, Ramban</p>
+                <p>Jammu and Kashmir, India - 182144</p>
+                <a href="#map" class="contact-link">View on Map →</a>
+              </div>
+            </div>
+
+            <div class="contact-method">
+              <div class="contact-icon">
+                <i class="fas fa-phone-alt"></i>
+              </div>
+              <div class="contact-details">
+                <h4>Phone Numbers</h4>
+                <p><strong>Primary:</strong> 9906159004</p>
+                <p><strong>Secondary:</strong> 6006224728</p>
+                <p><strong>Office:</strong> 01998-XXXXXX</p>
+                <a href="tel:9906159004" class="contact-link">Call Now →</a>
+              </div>
+            </div>
+
+            <div class="contact-method">
+              <div class="contact-icon">
+                <i class="fas fa-envelope"></i>
+              </div>
+              <div class="contact-details">
+                <h4>Email Address</h4>
+                <p><strong>Primary:</strong> Tramanconstpvtltd@gmail.com</p>
+                <p><strong>Business:</strong> tramanconstruction@gmail.com</p>
+                <p><strong>Queries:</strong> info@tramanconstruction.com</p>
+                <a
+                  href="mailto:Tramanconstpvtltd@gmail.com"
+                  class="contact-link"
+                  >Send Email →</a
+                >
+              </div>
+            </div>
+
+            <div class="business-hours">
+              <h4>Business Hours</h4>
+              <ul class="hours-list">
+                <li>
+                  <span>Monday - Friday:</span>
+                  <span>9:00 AM - 6:00 PM</span>
+                </li>
+                <li>
+                  <span>Saturday:</span>
+                  <span>9:00 AM - 2:00 PM</span>
+                </li>
+                <li>
+                  <span>Sunday:</span>
+                  <span>Closed</span>
+                </li>
+                <li>
+                  <span>Emergency Services:</span>
+                  <span>24/7 Available</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Contact Form -->
+          <div class="contact-form-section fade-in-up">
+            <h2>Send Us a Message</h2>
+
+            <div class="form-message success" id="successMessage">
+              <i class="fas fa-check-circle"></i> Thank you! Your message has
+              been sent successfully. We'll contact you within 24 hours.
+            </div>
+
+            <div class="form-message error" id="errorMessage">
+              <i class="fas fa-exclamation-circle"></i> There was an error
+              sending your message. Please try again or contact us directly.
+            </div>
+
+            <form id="contactForm">
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label" for="name">Full Name *</label>
+                  <input
+                    type="text"
+                    id="name"
+                    class="form-control"
+                    placeholder="Enter your full name"
+                    required
+                  />
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="phone">Phone Number *</label>
+                  <input
+                    type="tel"
+                    id="phone"
+                    class="form-control"
+                    placeholder="Enter your phone number"
+                    required
+                  />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="email">Email Address *</label>
+                <input
+                  type="email"
+                  id="email"
+                  class="form-control"
+                  placeholder="Enter your email address"
+                  required
+                />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="subject">Subject *</label>
+                <select id="subject" class="form-control" required>
+                  <option value="" disabled selected>
+                    Select inquiry type
+                  </option>
+                  <option value="quote">Request for Quote</option>
+                  <option value="service">Service Inquiry</option>
+                  <option value="project">Project Consultation</option>
+                  <option value="partnership">Business Partnership</option>
+                  <option value="career">Career Opportunity</option>
+                  <option value="other">Other</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="message">Your Message *</label>
+                <textarea
+                  id="message"
+                  class="form-control"
+                  placeholder="Please describe your project or inquiry in detail..."
+                  required
+                ></textarea>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Project Type</label>
+                <div style="display: flex; flex-wrap: wrap; gap: 15px">
+                  <label style="display: flex; align-items: center; gap: 5px">
+                    <input
+                      type="checkbox"
+                      name="project-type"
+                      value="residential"
+                    />
+                    Residential
+                  </label>
+                  <label style="display: flex; align-items: center; gap: 5px">
+                    <input
+                      type="checkbox"
+                      name="project-type"
+                      value="commercial"
+                    />
+                    Commercial
+                  </label>
+                  <label style="display: flex; align-items: center; gap: 5px">
+                    <input type="checkbox" name="project-type" value="road" />
+                    Road Construction
+                  </label>
+                  <label style="display: flex; align-items: center; gap: 5px">
+                    <input type="checkbox" name="project-type" value="bridge" />
+                    Bridge/Infrastructure
+                  </label>
+                </div>
+              </div>
+
+              <div class="checkbox-group">
+                <input type="checkbox" id="consent" required />
+                <label for="consent"
+                  >I agree to receive communications from TRAMAN Construction
+                  regarding my inquiry.</label
+                >
+              </div>
+
+              <div class="form-loading" id="formLoading">
+                <i class="fas fa-spinner fa-spin"></i> Sending your message...
+              </div>
+
+              <button
+                type="submit"
+                class="btn btn-primary btn-full"
+                id="submitBtn"
+              >
+                <i class="fas fa-paper-plane"></i> Send Message
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quick Contact Section -->
+    <section class="quick-contact-section">
+      <div class="container">
+        <div class="text-center section-title fade-in-up">
+          <h2>Quick Contact Options</h2>
+          <p>Choose your preferred way to get in touch</p>
+        </div>
+
+        <div class="quick-contact-grid">
+          <div class="quick-contact-card fade-in-up">
+            <div class="quick-contact-icon">
+              <i class="fas fa-phone-volume"></i>
+            </div>
+            <h3>Call Us Directly</h3>
+            <p>Speak with our project managers for immediate assistance</p>
+            <a
+              href="tel:9906159004"
+              class="btn btn-primary"
+              style="margin-top: 15px"
+            >
+              <i class="fas fa-phone-alt"></i> Call Now
+            </a>
+          </div>
+
+          <div class="quick-contact-card fade-in-up">
+            <div class="quick-contact-icon">
+              <i class="fas fa-comments"></i>
+            </div>
+            <h3>WhatsApp Chat</h3>
+            <p>Send us a message on WhatsApp for quick queries</p>
+            <a
+              href="https://wa.me/919906159004"
+              target="_blank"
+              class="btn btn-primary"
+              style="margin-top: 15px; background-color: #25d366"
+            >
+              <i class="fab fa-whatsapp"></i> Chat on WhatsApp
+            </a>
+          </div>
+
+          <div class="quick-contact-card fade-in-up">
+            <div class="quick-contact-icon">
+              <i class="fas fa-envelope-open-text"></i>
+            </div>
+            <h3>Email Us</h3>
+            <p>Send detailed project requirements via email</p>
+            <a
+              href="mailto:Tramanconstpvtltd@gmail.com"
+              class="btn btn-primary"
+              style="margin-top: 15px"
+            >
+              <i class="fas fa-envelope"></i> Send Email
+            </a>
+          </div>
+
+          <div class="quick-contact-card fade-in-up">
+            <div class="quick-contact-icon">
+              <i class="fas fa-calendar-check"></i>
+            </div>
+            <h3>Schedule Meeting</h3>
+            <p>Book a consultation meeting with our experts</p>
+            <a
+              href="#contact"
+              class="btn btn-primary"
+              style="margin-top: 15px"
+              onclick="showScheduleForm()"
+            >
+              <i class="fas fa-calendar-alt"></i> Schedule Now
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Map Section -->
+    <section id="map" class="map-section">
+      <div class="container">
+        <div class="text-center section-title fade-in-up">
+          <h2>Our Location</h2>
+          <p>Find us at our office in Ganote, Ramban</p>
+        </div>
+
+        <div class="map-container fade-in-up">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d432748.5615378378!2d75.05739225!3d33.2456266!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x38e1657f66132469%3A0x6d0d227e2af86c42!2sRamban%2C%20Jammu%20and%20Kashmir!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin"
+            width="100%"
+            height="100%"
+            style="border: 0"
+            allowfullscreen=""
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+          >
+          </iframe>
+        </div>
+
+        <div class="text-center" style="margin-top: 30px">
+          <div class="fade-in-up">
+            <h3>Directions to Our Office</h3>
+            <p>
+              From Jammu: Take NH-44 towards Srinagar. After passing Banihal,
+              look for Ganote exit. Our office is located 2km from the main
+              road.
+            </p>
+            <p>
+              From Srinagar: Take NH-44 towards Jammu. After passing Ramsu, look
+              for Ganote exit.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq-section">
+      <div class="container">
+        <div class="text-center section-title fade-in-up">
+          <h2>Frequently Asked Questions</h2>
+          <p>Find answers to common questions about contacting us</p>
+        </div>
+
+        <div class="faq-grid">
+          <div class="faq-item fade-in-up">
+            <div class="faq-question">
+              <span>How quickly will you respond to my inquiry?</span>
+              <span class="faq-icon">+</span>
+            </div>
+            <div class="faq-answer">
+              <p>
+                We typically respond to all inquiries within 24 hours during
+                business days. For urgent matters, please call us directly at
+                9906159004 for immediate assistance.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item fade-in-up">
+            <div class="faq-question">
+              <span
+                >What information should I provide for a construction
+                quote?</span
+              >
+              <span class="faq-icon">+</span>
+            </div>
+            <div class="faq-answer">
+              <p>
+                For an accurate quote, please provide: Project location, type
+                (residential/commercial/road), approximate area/size, timeline
+                requirements, budget range if any, and any specific requirements
+                or challenges.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item fade-in-up">
+            <div class="faq-question">
+              <span>Do you provide free consultations?</span>
+              <span class="faq-icon">+</span>
+            </div>
+            <div class="faq-answer">
+              <p>
+                Yes, we offer free initial consultations for all construction
+                projects. This includes site evaluation, preliminary planning,
+                and budget estimation without any obligation.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item fade-in-up">
+            <div class="faq-question">
+              <span>What areas in Jammu & Kashmir do you serve?</span>
+              <span class="faq-icon">+</span>
+            </div>
+            <div class="faq-answer">
+              <p>
+                We serve the entire Jammu & Kashmir region with special
+                expertise in Ramban, Doda, Kishtwar, Jammu, and surrounding
+                districts. We also undertake projects in other Himalayan
+                regions.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item fade-in-up">
+            <div class="faq-question">
+              <span>Can I visit your office without an appointment?</span>
+              <span class="faq-icon">+</span>
+            </div>
+            <div class="faq-answer">
+              <p>
+                While appointments are preferred to ensure we can give you our
+                full attention, walk-ins are welcome during business hours. We
+                recommend calling ahead if possible.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+      <div class="container">
+        <h2 class="fade-in-up">Ready to Start Your Construction Project?</h2>
+        <p class="fade-in-up">
+          Don't wait any longer. Contact TRAMAN Construction today for a free
+          consultation and quote. Let's build something amazing together.
+        </p>
+        <div class="cta-buttons fade-in-up">
+          <a
+            href="tel:9906159004"
+            class="btn btn-primary"
+            style="margin-right: 15px"
+          >
+            <i class="fas fa-phone-alt"></i> Call Now: 9906159004
+          </a>
+          <a
+            href="#contact"
+            class="btn"
+            style="
+              background: transparent;
+              border: 2px solid var(--white);
+              color: var(--white);
+            "
+          >
+            <i class="fas fa-envelope"></i> Send Message
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-col">
+            <a
+              href="index.html"
+              class="logo"
+              style="margin-bottom: 15px; color: var(--white)"
+            >
+              TRAMAN <span>Const.</span>
+            </a>
+            <p>
+              Building the infrastructure of tomorrow with the strength of
+              today. Trusted partners in construction since inception.
+            </p>
+            <div class="social-links">
+              <a href="#" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+              <a href="#" title="Twitter"><i class="fab fa-twitter"></i></a>
+              <a href="#" title="LinkedIn"
+                ><i class="fab fa-linkedin-in"></i
+              ></a>
+              <a href="#" title="Instagram"><i class="fab fa-instagram"></i></a>
+              <a
+                href="https://wa.me/919906159004"
+                title="WhatsApp"
+                target="_blank"
+                ><i class="fab fa-whatsapp"></i
+              ></a>
+            </div>
+          </div>
+          <div class="footer-col">
+            <h4>Quick Links</h4>
+            <ul>
+              <li><a href="index.html">Home</a></li>
+              <li><a href="about.html">About Us</a></li>
+              <li><a href="services.html">Services</a></li>
+              <li><a href="projects.html">Projects</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Contact Info</h4>
+            <ul>
+              <li>
+                <i
+                  class="fas fa-map-marker-alt"
+                  style="margin-right: 8px; color: var(--accent-gold)"
+                ></i>
+                Ganote, Ramban, J&K
+              </li>
+              <li>
+                <i
+                  class="fas fa-phone"
+                  style="margin-right: 8px; color: var(--accent-gold)"
+                ></i>
+                9906159004
+              </li>
+              <li>
+                <i
+                  class="fas fa-envelope"
+                  style="margin-right: 8px; color: var(--accent-gold)"
+                ></i>
+                Tramanconstpvtltd@gmail.com
+              </li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Business Hours</h4>
+            <ul>
+              <li>Mon-Fri: 9AM - 6PM</li>
+              <li>Saturday: 9AM - 2PM</li>
+              <li>Sunday: Closed</li>
+              <li>Emergency: 24/7</li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>&copy; 2023 TRAMAN Construction Pvt. Ltd. All Rights Reserved.</p>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // --- Mobile Menu Toggle ---
+      const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+      const navLinks = document.getElementById("navLinks");
+
+      mobileMenuBtn.addEventListener("click", () => {
+        navLinks.classList.toggle("active");
+        const icon = mobileMenuBtn.querySelector("i");
+        if (navLinks.classList.contains("active")) {
+          icon.classList.remove("fa-bars");
+          icon.classList.add("fa-times");
+        } else {
+          icon.classList.remove("fa-times");
+          icon.classList.add("fa-bars");
+        }
+      });
+
+      // Close mobile menu when a link is clicked
+      document.querySelectorAll(".nav-links a").forEach((link) => {
+        link.addEventListener("click", () => {
+          navLinks.classList.remove("active");
+          mobileMenuBtn.querySelector("i").classList.remove("fa-times");
+          mobileMenuBtn.querySelector("i").classList.add("fa-bars");
+        });
+      });
+
+      // --- Scroll Animations ---
+      const observerOptions = {
+        root: null,
+        rootMargin: "0px",
+        threshold: 0.1,
+      };
+
+      const observer = new IntersectionObserver((entries, observer) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      }, observerOptions);
+
+      const animatedElements = document.querySelectorAll(".fade-in-up");
+      animatedElements.forEach((el) => observer.observe(el));
+
+      // --- FAQ Accordion ---
+      const faqQuestions = document.querySelectorAll(".faq-question");
+
+      faqQuestions.forEach((question) => {
+        question.addEventListener("click", () => {
+          const answer = question.nextElementSibling;
+          const isActive = question.classList.contains("active");
+
+          // Close all FAQ items
+          document.querySelectorAll(".faq-question").forEach((q) => {
+            q.classList.remove("active");
+            q.nextElementSibling.classList.remove("active");
+          });
+
+          // Open clicked item if it wasn't active
+          if (!isActive) {
+            question.classList.add("active");
+            answer.classList.add("active");
+          }
+        });
+      });
+
+      // --- Contact Form Handling ---
+      const contactForm = document.getElementById("contactForm");
+      const successMessage = document.getElementById("successMessage");
+      const errorMessage = document.getElementById("errorMessage");
+      const formLoading = document.getElementById("formLoading");
+      const submitBtn = document.getElementById("submitBtn");
+
+      contactForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+
+        // Hide any existing messages
+        successMessage.style.display = "none";
+        errorMessage.style.display = "none";
+
+        // Show loading state
+        formLoading.style.display = "block";
+        submitBtn.disabled = true;
+        submitBtn.innerHTML =
+          '<i class="fas fa-spinner fa-spin"></i> Sending...';
+
+        // Simulate form submission (in real implementation, this would be an AJAX call)
+        setTimeout(() => {
+          // Get form data
+          const formData = {
+            name: document.getElementById("name").value,
+            phone: document.getElementById("phone").value,
+            email: document.getElementById("email").value,
+            subject: document.getElementById("subject").value,
+            message: document.getElementById("message").value,
+            projectType: Array.from(
+              document.querySelectorAll('input[name="project-type"]:checked')
+            ).map((checkbox) => checkbox.value),
+          };
+
+          // Here you would typically send the data to your server
+          // For demo purposes, we'll simulate a successful submission
+          const isSuccess = Math.random() > 0.2; // 80% success rate for demo
+
+          if (isSuccess) {
+            // Show success message
+            successMessage.style.display = "block";
+
+            // Reset form
+            contactForm.reset();
+
+            // Scroll to success message
+            successMessage.scrollIntoView({
+              behavior: "smooth",
+              block: "center",
+            });
+          } else {
+            // Show error message
+            errorMessage.style.display = "block";
+            errorMessage.scrollIntoView({
+              behavior: "smooth",
+              block: "center",
+            });
+          }
+
+          // Hide loading state
+          formLoading.style.display = "none";
+          submitBtn.disabled = false;
+          submitBtn.innerHTML =
+            '<i class="fas fa-paper-plane"></i> Send Message';
+        }, 2000); // Simulate 2-second network delay
+      });
+
+      // --- Phone Number Formatting ---
+      const phoneInput = document.getElementById("phone");
+
+      phoneInput.addEventListener("input", (e) => {
+        let value = e.target.value.replace(/\D/g, "");
+
+        if (value.length > 10) {
+          value = value.substring(0, 10);
+        }
+
+        if (value.length > 0) {
+          value = value
+            .match(new RegExp(".{1," + (value.length > 5 ? 5 : 3) + "}", "g"))
+            .join(" ");
+        }
+
+        e.target.value = value;
+      });
+
+      // --- Schedule Meeting Function ---
+      function showScheduleForm() {
+        const name = prompt("Please enter your name for the meeting:");
+        if (name) {
+          const phone = prompt("Please enter your phone number:");
+          if (phone) {
+            const date = prompt("Preferred meeting date (DD/MM/YYYY):");
+            if (date) {
+              alert(
+                `Thank you ${name}! We'll call you at ${phone} to confirm your meeting on ${date}.`
+              );
+              // In real implementation, this would trigger a form submission
+            }
+          }
+        }
+      }
+
+      // --- Navbar Scroll Effect ---
+      window.addEventListener("scroll", () => {
+        const header = document.querySelector("header");
+        if (window.scrollY > 50) {
+          header.style.boxShadow = "0 2px 15px rgba(0,0,0,0.2)";
+        } else {
+          header.style.boxShadow = "0 2px 10px rgba(0,0,0,0.1)";
+        }
+      });
+    </script>
+  </body>
+</html>
